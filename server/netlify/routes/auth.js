@@ -25,7 +25,7 @@ const port = process.env.PORT;
 const uri = 'postgresql://'+user+':'+password+'@'+host+':'+port+'/'+database
 
 const pool = new Pool({
-	connectionString: "postgresql://postgres:sDeN0MHzCNP5zOfq@db.nidtiagdcvjsclvpthpy.supabase.co:6543/postgres",
+	connectionString: uri,
 	ssl:{
 		rejectUnauthorized:false
 	}
