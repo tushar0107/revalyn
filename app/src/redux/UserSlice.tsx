@@ -1,0 +1,42 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+const UserSlice = createSlice({
+    name: 'user',
+    initialState: {
+        user: null,
+        token: '',
+        isAuthenticated: false,
+        cart: [],
+        loading: false,
+        messages: []
+    },
+    reducers:{
+        login(state,action){
+            state.user = action.payload;
+            state.token = action.payload.token;
+            state.isAuthenticated = true;
+            localStorage.setItem('userData',JSON.stringify(action.payload));
+        },
+        logout(state){
+            state.isAuthenticated = false;
+            state.user = null;
+            state.token = '';
+        },
+        addToCart(state:any,action:any){
+            const arr = state.cart.filter((ele:any)=>ele.cart_id!=action.payload.cart_id);
+            if(arr.length==0){
+                state.cart.push(action.payload);
+            }
+        },
+        updateCart(state:any,action:any){
+            console.log(action);
+            state.cart = action.payload;
+        },
+        setloading(state:any,action:PayloadAction<{loading:boolean}>){
+            state.loading = action.payload.loading;
+        },
+    }
+});
+
+export const {login, logout, addToCart,updateCart, setloading} = UserSlice.actions;
+export default UserSlice.reducer;
