@@ -1,10 +1,9 @@
 'use client';
-import Image from "next/image";
-import styles from '../index.module.css';
 import { useDispatch } from "react-redux";
 import { useEffect } from "react";
 import { login } from "@/redux/UserSlice";
 import { Footer } from "@/components/Footer";
+import { Alert } from "@/components/Utilities";
 
 export default function Home() {
     
@@ -90,6 +89,9 @@ export default function Home() {
                 </div>
             </div>
         </main>
+        <div id="alert-messages">
+            <Alert message={{msg:"Alert Message",type:'success'}}/>
+        </div>
         <Footer/>
       </>
   );

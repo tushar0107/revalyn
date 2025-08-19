@@ -20,7 +20,7 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors(corsOptions));//enable cors
-app.options(/.*/,cors(corsOptions));
+app.options('',cors(corsOptions));
 
 app.use((req, res, next) => {
   let data = '';

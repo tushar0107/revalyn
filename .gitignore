@@ -49,7 +49,7 @@ dist-ssr
 /coverage
 
 # next.js
-/.next/
+app/.next/*
 /out/
 
 # production

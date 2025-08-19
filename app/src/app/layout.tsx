@@ -19,28 +19,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-interface Message{
-  type:string;
-  msg:string;
-}
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-   const [messages, setMessages] = useState<Array<Message>>([
-  ]);
-  // { type: 'error', msg: 'Error message' },
-  // { type: 'info', msg: 'info message' },
-  // { type: 'success', msg: 'success message' },
-
-  useEffect(()=>{
-    let arr = [...messages];
-    setTimeout(() => {
-      arr.pop();
-      setMessages([...arr]);
-    }, 2000);
-  },[messages.length]);
+  
 
   return (
     <html lang="en">
@@ -48,14 +32,6 @@ export default function RootLayout({
         <Provider store={store}>
             <Header/>
             {children}
-
-            <div id="alert-messages">
-              {messages.length ? messages.map((msg,ind)=>{
-                return(
-                  <Alert message={msg} key={ind}/>
-                )
-              }):null}  
-            </div>
         </Provider>
       </body>
     </html>

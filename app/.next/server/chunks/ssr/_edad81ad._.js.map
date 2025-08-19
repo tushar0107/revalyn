@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 6, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
-    {"offset": {"line": 24, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/PC/myprojects/store/src/app/product/%5Bid%5D/page.tsx"],"sourcesContent":["import { notFound } from 'next/navigation';\r\n\r\nexport default function ProductPage({ params }: { params: { id: string } }) {\r\n  const { id } = params;\r\n\r\n  if (!id) return notFound(); // optional check\r\n\r\n  return (\r\n    <div>\r\n      <h1>Product ID: {id}</h1>\r\n      {/* You can fetch product data here or use client component */}\r\n    </div>\r\n  );\r\n}"],"names":[],"mappings":";;;;AAAA;AAAA;;;AAEe,SAAS,YAAY,EAAE,MAAM,EAA8B;IACxE,MAAM,EAAE,EAAE,EAAE,GAAG;IAEf,IAAI,CAAC,IAAI,OAAO,CAAA,GAAA,qLAAA,CAAA,WAAQ,AAAD,KAAK,iBAAiB;IAE7C,qBACE,8OAAC;kBACC,cAAA,8OAAC;;gBAAG;gBAAa;;;;;;;;;;;;AAIvB","debugId":null}}]
-}

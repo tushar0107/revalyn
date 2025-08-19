@@ -258,31 +258,46 @@ ul#menu-items li .menu-close {
 }
 
 #alert-messages {
-    position: fixed;
     z-index: 999;
-    inset: calc(1rem + 64px) 1rem auto auto;
-    display: flex;
     flex-direction: column;
     gap: 1rem;
-    width: 400px;
+    max-width: 400px;
+    min-width: 300px;
+    display: flex;
+    position: fixed;
+    inset: calc(1rem + 64px) 1rem auto auto;
   }
 #alert-messages .message{
     padding: 1rem;
-    border-radius: 1rem;
+    border-radius: 10px;
     border: 2px solid;
-    color: #eeeeee;
+    font-weight: 500;
+    animation-name: fade-out;
+    animation-duration:  .4s;
+    animation-timing-function: ease-out;
+    animation-direction: normal;
 }
 #alert-messages .message.info{
-  border-color: #e9bf34;
-  background-color: #dda640b4;
+  border-color: #9f6b08;
+  background-color: #fbde8191;
+  color: #9f6b08;
 }
 #alert-messages .message.error{
-  border-color: #ff430a;
-  background-color: #ff8965b4;
+  background-color: #ffd0c1e6;
+  border-color: #850404;
+  color: #850404;
 }
 #alert-messages .message.success{
-  border-color: #9acd32;
-  background-color: #99cd32ab;
+    background-color: #eafbc8ed;
+    border-color: #70a503;
+    color: #70a503;
+}
+@keyframes fade-out {
+  0%{
+    transform: translateY(0%);
+  }100%{
+    transform: translateY(-300%);
+  }
 }
 
 /* page content */
