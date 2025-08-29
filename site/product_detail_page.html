@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silk Oversized Blouse - AURA Fashion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #666;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icon:hover {
+            opacity: 0.6;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: white;
+            padding: 120px 0 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .breadcrumb-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .breadcrumb-nav {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .breadcrumb-nav a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb-nav a:hover {
+            color: #1a1a1a;
+        }
+
+        .breadcrumb-separator {
+            margin: 0 10px;
+            opacity: 0.5;
+        }
+
+        /* Product Section */
+        .product-section {
+            background: white;
+            padding: 60px 0;
+        }
+
+        .product-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 80px;
+        }
+
+        /* Product Images */
+        .product-images {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 20px;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #1a1a1a;
+            opacity: 1;
+        }
+
+        .main-image-container {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .zoom-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .main-image-container:hover .zoom-overlay {
+            opacity: 1;
+        }
+
+        .zoom-text {
+            color: white;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Product Details */
+        .product-details {
+            padding: 20px 0;
+        }
+
+        .product-brand {
+            font-size: 12px;
+            color: #999;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        .product-description {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* Product Options */
+        .product-options {
+            margin-bottom: 40px;
+        }
+
+        .option-group {
+            margin-bottom: 30px;
+        }
+
+        .option-label {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .color-option.active,
+        .color-option:hover {
+            border-color: #1a1a1a;
+            transform: scale(1.1);
+        }
+
+        .color-option.active::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border: 1px solid #1a1a1a;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .size-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size-option {
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .size-option:hover,
+        .size-option.active {
+            border-color: #1a1a1a;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .size-option.unavailable {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .size-guide {
+            font-size: 12px;
+            color: #666;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* Quantity and Actions */
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .quantity-label {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .add-to-cart:hover {
+            background: #333;
+        }
+
+        .add-to-cart:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .secondary-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .wishlist-btn,
+        .share-btn {
+            flex: 1;
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover,
+        .share-btn:hover {
+            border-color: #1a1a1a;
+        }
+
+        .wishlist-btn.active {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        /* Product Info Tabs */
+        .product-info-tabs {
+            margin-top: 60px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 60px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0 0 15px 0;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button.active {
+            color: #1a1a1a;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #1a1a1a;
+        }
+
+        .tab-content {
+            display: none;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h4 {
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .tab-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tab-content li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .tab-content li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #1a1a1a;
+        }
+
+        /* Related Products */
+        .related-products {
+            background: #f8f8f8;
+            padding: 80px 0;
+        }
+
+        .related-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .related-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .related-product {
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .related-product:hover {
+            transform: translateY(-5px);
+        }
+
+        .related-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .related-info {
+            padding: 0 15px 15px;
+            text-align: center;
+        }
+
+        .related-brand {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .related-name {
+            font-size: 14px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .related-price {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-images {
+                grid-template-columns: 1fr;
+            }
+
+            .thumbnail-list {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .thumbnail {
+                min-width: 80px;
+                height: 100px;
+            }
+
+            .nav-container,
+            .breadcrumb-container,
+            .related-container {
+                padding: 0 20px;
+            }
+
+            .product-container {
+                padding: 0 20px;
+            }
+
+            .secondary-actions {
+                flex-direction: column;
+            }
+
+            .tab-buttons {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">AURA</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#collections">Collections</a></li>
+                    <li><a href="#women">Women</a></li>
+                    <li><a href="#men">Men</a></li>
+                    <li><a href="#sale">Sale</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <div class="icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </div>
+                <div class="icon" style="position: relative;" onclick="viewCart()">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 6h18l-2 13H5z"/>
+                    </svg>
+                    <div class="cart-count" id="cartCount">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="breadcrumb-container">
+            <nav class="breadcrumb-nav">
+                <a href="#">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="#">Women</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="#">Tops</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>Silk Oversized Blouse</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="product-container">
+            <!-- Product Images -->
+            <div class="product-images">
+                <div class="thumbnail-list">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=200&h=240&fit=crop" alt="Silk Blouse View 1" class="thumbnail active" onclick="changeMainImage(this, 0)">
+                    <img src="https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?w=200&h=240&fit=crop" alt="Silk Blouse View 2" class="thumbnail" onclick="changeMainImage(this, 1)">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&h=240&fit=crop" alt="Silk Blouse View 3" class="thumbnail" onclick="changeMainImage(this, 2)">
+                    <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=200&h=240&fit=crop" alt="Silk Blouse View 4" class="thumbnail" onclick="changeMainImage(this, 3)">
+                </div>
+                <div class="main-image-container" onclick="openImageModal()">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&h=800&fit=crop" alt="Silk Oversized Blouse" class="main-image" id="mainImage">
+                    <div class="zoom-overlay">
+                        <span class="zoom-text">Click to Zoom</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="product-details">
+                <div class="product-brand">Atelier</div>
+                <h1 class="product-title">Silk Oversized Blouse</h1>
+                <div class="product-price">$189</div>
+                <p class="product-description">
+                    Crafted from premium mulberry silk, this oversized blouse embodies effortless sophistication. 
+                    The relaxed silhouette features a classic collar, hidden button placket, and subtle side slits 
+                    for a contemporary finish. Perfect for both professional settings and casual elegance.
+                </p>
+
+                <!-- Product Options -->
+                <div class="product-options">
+                    <div class="option-group">
+                        <div class="option-label">Color</div>
+                        <div class="color-options">
+                            <div class="color-option active" style="background: #f5f5f5;" onclick="selectColor(this, 'Ivory')" data-color="Ivory"></div>
+                            <div class="color-option" style="background: #1a1a1a;" onclick="selectColor(this, 'Black')" data-color="Black"></div>
+                            <div class="color-option" style="background: #d4c5a9;" onclick="selectColor(this, 'Beige')" data-color="Beige"></div>
+                            <div class="color-option" style="background: #8fa7b2;" onclick="selectColor(this, 'Sage')" data-color="Sage"></div>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <div class="option-label">Size</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this, 'XS')">XS</div>
+                            <div class="size-option active" onclick="selectSize(this, 'S')">S</div>
+                            <div class="size-option" onclick="selectSize(this, 'M')">M</div>
+                            <div class="size-option" onclick="selectSize(this, 'L')">L</div>
+                            <div class="size-option unavailable" onclick="selectSize(this, 'XL')">XL</div>
+                        </div>
+                        <div class="size-guide" onclick="showSizeGuide()">Size Guide</div>
+                    </div>
+                </div>
+
+                <!-- Product Actions -->
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <div class="quantity-label">Quantity</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity()">−</button>
+                            <input type="number" class="quantity-input" value="1" min="1" id="quantityInput" readonly>
+                            <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="add-to-cart" id="addToCartBtn" onclick="addToCart()">Add to Cart</button>
+                        <div class="secondary-actions">
+                            <button class="wishlist-btn" id="wishlistBtn" onclick="toggleWishlist()">♡ Add to Wishlist</button>
+                            <button class="share-btn" onclick="shareProduct()">Share</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info Tabs -->
+                <div class="product-info-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" onclick="showTab('details')">Details</button>
+                        <button class="tab-button" onclick="showTab('care')">Care Instructions</button>
+                        <button class="tab-button" onclick="showTab('shipping')">Shipping & Returns</button>
+                    </div>
+
+                    <div id="details" class="tab-content active">
+                        <h4>Product Details</h4>
+                        <ul>
+                            <li>100% Mulberry Silk</li>
+                            <li>Oversized relaxed fit</li>
+                            <li>Classic collar with hidden button placket</li>
+                            <li>Long sleeves with button cuffs</li>
+                            <li>Side slits for enhanced movement</li>
+                            <li>Dry clean only</li>
+                            <li>Made in Italy</li>
+                        </ul>
+                    </div>
+
+                    <div id="care" class="tab-content">
+                        <h4>Care Instructions</h4>
+                        <ul>
+                            <li>Dry clean only for best results</li>
+                            <li>If hand washing, use cold water and silk-specific detergent</li>
+                            <li>Do not wring or twist the fabric</li>
+                            <li>Lay flat to dry away from direct sunlight</li>
+                            <li>Iron on low heat with a pressing cloth</li>
+                            <li>Store on padded hangers to maintain shape</li>
+                        </ul>
+                    </div>
+
+                    <div id="shipping" class="tab-content">
+                        <h4>Shipping & Returns</h4>
+                        <ul>
+                            <li>Free standard shipping on orders over $150</li>
+                            <li>Express shipping available for $15</li>
+                            <li>30-day returns policy</li>
+                            <li>Items must be in original condition with tags</li>
+                            <li>Return shipping fees apply unless item is faulty</li>
+                            <li>Refunds processed within 5-7 business days</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="related-container">
+            <h2 class="related-title">You May Also Like</h2>
+            <div class="related-grid">
+                <div class="related-product" onclick="viewProduct('cashmere-sweater')">
+                    <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=300&h=400&fit=crop" alt="Cashmere Sweater" class="related-image">
+                    <div class="related-info">
+                        <div class="related-brand">Luxe</div>
+                        <div class="related-name">Pure Cashmere Sweater</div>
+                        <div class="related-price">$229</div>
+                    </div>
+                </div>
+                <div class="related-product" onclick="viewProduct('wool-coat')">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=300&h=400&fit=crop" alt="Wool Coat" class="related-image">
+                    <div class="related-info">
+                        <div class="related-brand">Minimalist</div>
+                        <div class="related-name">Cashmere Wool Coat</div>
+                        <div class="related-price">$349</div>
+                    </div>
+                </div>
+                <div class="related-product" onclick="viewProduct('leather-bag')">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=400&fit=crop" alt="Leather Bag" class="related-image">
+                    <div class="related-info">
+                        <div class="related-brand">Craft</div>
+                        <div class="related-name">Italian Leather Handbag</div>
+                        <div class="related-price">$279</div>
+                    </div>
+                </div>
+                <div class="related-product" onclick="viewProduct('silk-scarf')">
+                    <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=300&h=400&fit=crop" alt="Silk Scarf" class="related-image">
+                    <div class="related-info">
+                        <div class="related-brand">Atelier</div>
+                        <div class="related-name">Pure Silk Scarf</div>
+                        <div class="related-price">$79</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <img src="" alt="Product Image" class="modal-image" id="modalImage">
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const productImages = [
+            'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1
