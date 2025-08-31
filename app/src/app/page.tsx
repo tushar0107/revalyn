@@ -1,21 +1,28 @@
 'use client';
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { login } from "@/redux/UserSlice";
+import { addMessage, login, popMessage } from "@/redux/UserSlice";
 import { Footer } from "@/components/Footer";
 import { Alert } from "@/components/Utilities";
 
 export default function Home() {
-    
-  const dispatch = useDispatch();
+    const {messages} = useSelector((state:any)=>state.user);
+    const dispatch = useDispatch();
 
-  useEffect(() => {
-    const userData = localStorage.getItem("userData");
-    if (userData && userData !== "undefined") {
-      dispatch(login(JSON.parse(userData)));
-    }
-  }, []);
-  return (
+    useEffect(() => {
+        const userData = localStorage.getItem("userData");
+        if (userData && userData !== "undefined") {
+        dispatch(login(JSON.parse(userData)));
+        }
+    }, []);
+
+    setInterval(() => {
+        if(messages.length){
+            dispatch(popMessage());
+        }
+    }, 3000);
+    
+    return (
     <>
         <main>
             <div id="page-banner-container">
@@ -54,19 +61,19 @@ export default function Home() {
             <div id="featured-products-container">
                 <h2 className="center-text">New in Categories</h2>
                 <div id="featured-products" className="container">
-                    <a href="/product/search?categories=womens" className="featured-product-card">
+                    <a href="/search?term=womens" className="featured-product-card">
                         <img src="/images/fashion-women.jpg" className="featured-product-img" alt=""></img>
                         <div className="featured-text">
                             <span>Womens</span>
                         </div>
                     </a>
-                    <a href="/product/search?categories=mens" className="featured-product-card">
+                    <a href="/search?term=mens" className="featured-product-card">
                         <img src="/images/fashion-men.jpeg" className="featured-product-img" alt=""></img>
                         <div className="featured-text">
                             <span>Mens</span>
                         </div>
                     </a>
-                    <a href="/product/search?categories=kids" className="featured-product-card">
+                    <a href="/search?term=kids" className="featured-product-card">
                         <img src="/images/fashion-kid.jpeg" className="featured-product-img" alt=""></img>
                         <div className="featured-text">
                             <span>Kids</span>
@@ -75,7 +82,7 @@ export default function Home() {
                 </div>
             </div>
 
-            <div className="mid-page-banner">
+            {/* <div className="mid-page-banner">
                 <div className="left-image">
                     <img src="images/.jpg" alt=""></img>
                 </div>
@@ -87,12 +94,17 @@ export default function Home() {
                     <p>Get 50% off on all latest collections. <br/>Use code: <strong>GET50</strong></p>
                     <button className="btn-black btn-shop">Shop Now</button>
                 </div>
-            </div>
+            </div> */}
         </main>
-        <div id="alert-messages">
-            <Alert message={{msg:"Alert Message",type:'success'}}/>
-        </div>
+        {messages?.length && <div id="alert-messages">
+            {messages?.map((msgs:any,ind:number)=>{
+                return(
+                    <Alert message={{msg:msgs.msg,type:msgs.type,ind:ind+1}} key={ind}/>
+                )
+            })}
+            <Alert message={{msg:"fdgdfgdf",type:'success',ind:2}}/>
+        </div>}
         <Footer/>
       </>
-  );
+    );
 }

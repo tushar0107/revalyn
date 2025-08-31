@@ -1,10 +1,8 @@
-import axios from "axios";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "@/redux/UserSlice";
 import { useRouter } from "next/navigation";
-import { apiurl } from "./Utilities";
 
 export const Header = ()=>{
     const [searchText,setSearchText] = useState('');
@@ -59,7 +57,9 @@ export const Header = ()=>{
                     <button type="button" onClick={()=>searchProduct()}>
                         <img src="/images/next.png" id="header-submit" className="icon-img" alt=""></img>
                     </button>
-                    <img src="/images/close.png" alt="" onClick={closeSearch} className="icon-img search"></img>
+                    <button type="button" onClick={closeSearch}>
+                        <img src="/images/close.png" alt="" className="icon-img search"></img>
+                    </button>
                 </form>
                 <div id="suggestion">
                     <ul></ul>
@@ -80,16 +80,23 @@ export const Header = ()=>{
                 </ul>
             </div>
             <div id="header">
-                <Link href="/" className="logo">
-                    <img src="/images/logo.png" alt="revalyn"></img>
-                </Link>
-                <div id="mob-nav">
-                    <ul>
-                        <li><img src="/images/search.png" alt="" onClick={openSearch} className="icon-img search"></img></li>
-                        <li><Link href="/profile"><img src="/images/user.png" alt="" className="icon-img"></img></Link></li>
-                        <li><Link href="/cart"><img src="/images/cart-dark.png" alt="" className="icon-img"></img></Link></li>
-                        <li><img src="/images/menu.png" alt="" onClick={openMenu} className="icon-img"></img></li>
-                    </ul>
+                <div className="nav">
+                    <Link href="/" className="logo">
+                        <img src="/images/logo.png" alt="revalyn"></img>
+                    </Link>
+                    <Link href="/search?term=men" className="nav-item" data-show="desktop-only"><strong>Men</strong></Link>
+                    <Link href="/search?term=women" className="nav-item" data-show="desktop-only"><strong>Women</strong></Link>
+                    <Link href="/search?term=kids" className="nav-item" data-show="desktop-only"><strong>Kids</strong></Link>
+                </div>
+                <div className="nav">
+                    <form action="/search/" className="nav-item form-input" data-show="desktop-only">
+                        <img src="/images/search.png" alt="" onClick={openSearch} className="icon-img search"></img>
+                        <input type="text" id="header-input" onChange={suggestText} value={searchText} name="term" placeholder="Enter product name"></input>
+                    </form>
+                    <li className="nav-item"><Link href="/cart"><img src="/images/cart-dark.png" alt="" className="icon-img"></img></Link></li>
+                    <li className="nav-item" data-show="mobile-only"><img src="/images/search.png" alt="" onClick={openSearch} className="icon-img search"></img></li>
+                    <li className="nav-item"><Link href="/profile"><img src="/images/user.png" alt="" className="icon-img"></img></Link></li>
+                    {/* <li><img src="/images/menu.png" alt="" onClick={openMenu} className="icon-img"></img></li> */}
                 </div>
             </div>
         </header>

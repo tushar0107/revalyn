@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import { AddToCartBtn, LikeBtn, ShareBtn, SharePop } from "@/components/Buttons";
-import { apiurl } from "@/components/Utilities";
 import Link from "next/link";
+import { apiurl } from "@/components/Utilities";
 
 
 export async function generateMetadata(props:{params: Promise<{ id: string }>}){
     const { id } = await props.params;
+    console.log('in products/id/page');
     const res = await fetch(`${apiurl}/products/get/${id}`,{cache:'no-store'});
-    if(!res.ok) return {title:'Product not found'};
+    console.log(res);
+    if(!res.ok) return null;
 
     const data = await res.json();
     const product = data.result;
@@ -22,8 +24,8 @@ export default async function ProductPage(props:{params: Promise<{ id: string }>
     try{
         
     const { id } = await props.params;
-    const res = await fetch(`${apiurl}/products/get/${id}`,{cache:'no-store'});
-    if(!res.ok) return {title:'Product not found'};
+    const res = await fetch(`https://tutorial-1234.netlify.app/.netlify/functions/api/products/get/${id}`,{cache:'no-store'});
+    if(!res.ok) return null;
 
     const data = await res.json();
     const product = data.result;

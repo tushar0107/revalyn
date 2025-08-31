@@ -1,6 +1,7 @@
 'use client';
-import { apiurl } from "@/components/Utilities";
-import { login } from "@/redux/UserSlice";
+import Loading from "@/components/loading";
+import { Alert, apiurl } from "@/components/Utilities";
+import { addMessage, login } from "@/redux/UserSlice";
 import axios from "axios";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,11 +10,10 @@ import { useDispatch, useSelector } from "react-redux";
 
 
 export default function Profile(){
-    const {user,isAuthenticated,} = useSelector((state:any)=>state.user);
+    const {user,isAuthenticated,messages} = useSelector((state:any)=>state.user);
     const dispatch = useDispatch();
     const [page,setPage] = useState('login');
     const [loading,setLoading] = useState(false);
-    // const {setLoading} = useContext(AppContext);
     const [passShow,setPassShow] = useState(false);
     const [formdata,setFormdata] = useState({
         first_name: '',
@@ -24,7 +24,6 @@ export default function Profile(){
         conf_password: ''
     })
 
-    const [messages,setMessages] = useState('');
 
     useEffect(()=>{
         console.log(user);
@@ -51,12 +50,14 @@ export default function Profile(){
                 dispatch(login(res.data.result));
             }else{
                 console.log(res.data.message);
+                alert(res.data.message);
             }
-        }catch{(error:any)=>{
+        }catch(error:any){
             console.log(error.response.data);
-        }}finally{()=>{
+                alert(error.response.data.message);
+        }finally{
             setLoading(false);
-        }}
+        }
     }
 
     const handleSubmit = async()=>{
@@ -66,18 +67,19 @@ export default function Profile(){
                 dispatch(login(res.data.result));
             }else{
                 console.log(res.data.message);
+                alert(res.data.message);
             }
         }).catch((error)=>{
             console.log(error.response.data);
+                alert(error.response.data.message);
         }).finally(()=>{
             setLoading(false);
         });
     }
 
     if(page==='login'){
-        if (isAuthenticated){
-            return (
-                <>
+        return(<>
+            {isAuthenticated?
                     <div id="profile-container">
                         <div id="profile-head">
                             <img src="/images/user.png" alt="profile" id="profile-img"></img>
@@ -92,10 +94,7 @@ export default function Profile(){
                             <Link href={'/orders'}>Go to Orders</Link>
                         </div>
                     </div>
-                </>
-            );
-        }else{
-            return(
+            :
                 <div id="login-modal">
                     <h3>Login</h3>
                     <div id="form">
@@ -108,9 +107,11 @@ export default function Profile(){
                         <h3>OR</h3>
                         <button type="button" className="sign-up-btn btn primary-btn" id="sign-up-show" onClick={()=>setPage('register')}>Sign Up</button>
                     </div>
+                    {loading?<Loading/>:null}
                 </div>
-            );
-        }
+            }
+            {loading?<Loading/>:null}
+        </>);
     }else{
         return(
             <div id="register-modal">
@@ -133,6 +134,7 @@ export default function Profile(){
                     <h3>OR</h3>
                     <button type="button" id="login-show" className="btn primary-btn" onClick={()=>setPage('login')}>Login</button>
                 </div>
+                {loading?<Loading/>:null}
             </div>
         );
     }

@@ -35,8 +35,18 @@ const UserSlice = createSlice({
         setloading(state:any,action:PayloadAction<{loading:boolean}>){
             state.loading = action.payload.loading;
         },
+        addMessage(state:any,action:PayloadAction<{type:string,msg:string}>){
+            console.log(action.payload);
+            let arr = state.messages;
+            arr.push({...action.payload});
+            state.messages = arr;
+        },
+        popMessage(state:any){
+            let arr = [...state.messages];
+            state.messages = arr.shift();
+        }
     }
 });
 
-export const {login, logout, addToCart,updateCart, setloading} = UserSlice.actions;
+export const {login, logout, addToCart,updateCart, setloading,addMessage,popMessage} = UserSlice.actions;
 export default UserSlice.reducer;

@@ -17,6 +17,7 @@ const SearchResults = () => {
 
     const searchProduct = ()=>{
         setLoading(true);
+        console.log('in search page');
         axios.post(apiurl+'/products/search',{'text':term,'limit':10,'offset':0}).then((res)=>{
             setProducts(res.data.result);
         }).catch((error)=>{
