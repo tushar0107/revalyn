@@ -22,13 +22,14 @@ const UserSlice = createSlice({
             state.user = null;
             state.token = '';
         },
-        addToCart(state:any,action:any){
+        addToCart(state:any,action:PayloadAction<any>){
             const arr = state.cart.filter((ele:any)=>ele.cart_id!=action.payload.cart_id);
             if(arr.length==0){
                 state.cart.push(action.payload);
             }
+            return state
         },
-        updateCart(state:any,action:any){
+        updateCart(state:any,action:PayloadAction<any>){
             console.log(action);
             state.cart = action.payload;
         },

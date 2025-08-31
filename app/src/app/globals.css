@@ -140,7 +140,6 @@ header{
 #header.hide {
   top: -4rem;
 }
-#header .logo,
 footer .logo {
   padding: 1rem 1.5rem;
 }
@@ -175,6 +174,9 @@ footer .logo {
 }
 footer .logo.content {
   padding: 1rem 0;
+}
+.mx-1{
+  margin: 0 8px;
 }
 
 .icon-img {
