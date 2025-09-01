@@ -1,8 +1,9 @@
 // app/search/page.tsx (SEO-friendly)
 import { Suspense } from 'react';
 import SearchResults from './SearchResults';
-import { apiurl } from '@/components/Utilities';
 import Link from 'next/link';
+
+const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
 export const metadata = {
   title: 'Search Products | My E-Commerce',
@@ -21,8 +22,9 @@ async function fetchSearchResults(term: string | null) {
   return data.result;
 }
 
-export default async function SearchPage({ searchParams }: { searchParams: { term: string } }) {
-    const products = await fetchSearchResults(searchParams.term);
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ term: string }> }) {
+    const params = await searchParams;
+    const products = await fetchSearchResults(params.term);
     
     return (
       <>

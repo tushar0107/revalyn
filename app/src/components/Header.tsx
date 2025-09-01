@@ -1,47 +1,21 @@
-import axios from "axios";
-import { useContext, useState } from "react";
-import Link from "next/link";
+import { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "@/redux/UserSlice";
 import { useRouter } from "next/navigation";
-import { apiurl } from "./Utilities";
 
 export const Header = ()=>{
     const [searchText,setSearchText] = useState('');
     const [showSearch,setShowSearch] = useState('pop-out');
-    const [menuOpen,setMenuopen] = useState('-70%');
+    const searchEle = useRef(null);
     const router = useRouter();
     const dispatch = useDispatch();
     const {user,cart} = useSelector((state:any)=>state.user);
-  const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
 
-    // cancel button
-    const cancelBtn = ()=>{
-        history.back();
-    }
-
-    // open  search bar
-    const openSearch = ()=>{
-        setShowSearch('block');
-        closeMenu();
-    }
+    
 
     // close search bar
     const closeSearch = ()=>{
         setShowSearch('none');
-    }
-    // open menu 
-    const openMenu = ()=>{
-        setMenuopen('0');
-        closeSearch();
-    }
-    //close menu
-    const closeMenu = ()=>{
-        setMenuopen('-70%');
-    }
-    // text suggest on input
-    const suggestText = (e:any)=>{
-        setSearchText(e.target.value);
     }
 
     const searchProduct = ()=>{
@@ -49,8 +23,8 @@ export const Header = ()=>{
         router.push(`/search?term=${encodeURIComponent(searchText)}`)
     }
 
-    const searchForm = document.getElementById('search-form');
     function opensearch(e:any){
+        const searchForm:any = searchEle?.current;
         let hidden = searchForm?.getAttribute('data-hidden');
         if(hidden=='true'){
             searchForm?.setAttribute('data-hidden','false');
@@ -64,6 +38,7 @@ export const Header = ()=>{
     }
 
     function closesearch(e:any){
+        const searchForm:any = searchEle?.current;
         if(e.target.tagName=="INPUT" || e.target.tagName=="FORM"){
             e.preventDefault();
         }else{
@@ -75,10 +50,11 @@ export const Header = ()=>{
 
 
     return (
-        <header>
+        <>
             <header className="header" id="header">
                 <div className="nav-container">
-                    <a href="#" className="logo">REVALYN</a>
+                    {/* <a href="#" className="logo">REVALYN</a> */}
+                    <a href="#" className="logo">...</a>
                     <nav>
                         <ul className="nav-menu">
                             <li><a href="#home">Home</a></li>
@@ -102,7 +78,7 @@ export const Header = ()=>{
                             </svg>
                             <div className="cart-count" id="cartCount">{cart.length}</div>
                         </a>
-                        <a href="fashion_profile_page.html" className="user-icon">
+                        <a href="/profile" className="user-icon">
                             <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle cx="12" cy="6" r="5"/>
                                 <path d="M2 20 A 11 11 0 0 1 22 20"/>
@@ -111,7 +87,7 @@ export const Header = ()=>{
                     </div>
                 </div>
             </header>
-            <div id="search-form" className={"search-form "+showSearch} onClick={(e)=>closesearch(e)}>
+            <div id="search-form" className={"search-form "+showSearch} ref={searchEle} onClick={(e)=>closesearch(e)} data-hidden="true">
                 <form action="/search">
                     <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="8"/>
@@ -125,6 +101,6 @@ export const Header = ()=>{
                     </button>
                 </form>
             </div>
-        </header>
+        </>
     )
 }
