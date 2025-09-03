@@ -2,6 +2,7 @@
 import { Suspense } from 'react';
 import SearchResults from './SearchResults';
 import Link from 'next/link';
+import Product from './product';
 
 const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
@@ -29,14 +30,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     return (
       <>
           <div id="products-container">
-            {products?.map((prod:any, ind:any) => (
-              <Link href={{ pathname: `/product/${prod.id}`, query: { fromSearch: 'true' } }} className="product-card" key={ind}>
-                <img src={prod.image} className="product-img" alt={prod.name} />
-                <div className="product-details">
-                  <span className="price">{prod.price}/-</span>
-                  <span className="product-name">{prod.name}</span>
-                </div>
-              </Link>
+            {products?.map((prod:any, ind:number) => (
+              <Product product={prod} key={ind}/>
             ))}
           </div>
         </>

@@ -1,7 +1,7 @@
 import { useContext } from 'react';
-import { AppContext } from '@/app/context/AppContext2';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { AppContext } from '@/redux/AppContext';
 
 interface LayoutProps{
     children:any;
