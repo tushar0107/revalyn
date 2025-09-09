@@ -17,18 +17,18 @@ export default function Cart(){
 
 
     useEffect(()=>{
-        console.log(user);
-        if(user){
-            setLoading(true);
-            axios.get(apiurl+'/cart/get/'+user.id,{'headers':{"Authorization":user.token}}).then((res)=>{
-                dispatch(updateCart(res.data.result));
-            }).catch((error)=>{
-                console.log(error.response);
-            }).finally(()=>{
-                setLoading(false);
-            });
-        }
-    },[user]);
+        console.log(cart);
+        // if(user){
+        //     setLoading(true);
+        //     axios.get(apiurl+'/cart/get/'+user.id,{'headers':{"Authorization":user.token}}).then((res)=>{
+        //         dispatch(updateCart(res.data.result));
+        //     }).catch((error)=>{
+        //         console.log(error.response);
+        //     }).finally(()=>{
+        //         setLoading(false);
+        //     });
+        // }
+    },[cart]);
 
     const submitConfirmation = (id:any)=>{}
 
@@ -76,10 +76,6 @@ export default function Cart(){
         dispatch(updateCart(updated));
     }
 
-
-    useEffect(()=>{
-        console.log('cart',cart);
-    },[cart]);
 
 
     return (

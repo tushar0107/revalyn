@@ -1,46 +1,20 @@
 'use client';
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { addToCart, login } from "@/redux/UserSlice";
-import { Footer } from "@/components/Footer";
+import { addToCart, login, pushMessages } from "@/redux/UserSlice";
 import "./home.css";
+import { UserState } from "@/components/types";
+
 
 export default function Home() {
-    
-  const dispatch = useDispatch();
-  const {cart} = useSelector((state:any)=>state.user);
+    const {user,messages} = useSelector((state:UserState)=>state);
 
-  useEffect(() => {
-    const userData = localStorage.getItem("userData");
-    if (userData && userData !== "undefined") {
-      dispatch(login(JSON.parse(userData)));
-    }
-  }, []);
+    const dispatch = useDispatch();
+
 
     function insertToCart(productName:string, price:number) {
         dispatch(addToCart({cart_id:price}));
-        // Subtle notification
-        const notification = document.createElement('div');
-        notification.style.cssText = `
-            position: fixed;
-            top: 100px;
-            right: 20px;
-            background: white;
-            color: #1a1a1a;
-            padding: 15px 25px;
-            border: 1px solid #ddd;
-            z-index: 10000;
-            animation: slideIn 0.3s ease-out;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            font-size: 14px;
-        `;
-        notification.innerHTML = `${productName} added to cart`;
-        document.body.appendChild(notification);
-
-        setTimeout(() => {
-            notification.style.animation = 'slideOut 0.3s ease-in forwards';
-            setTimeout(() => notification.remove(), 300);
-        }, 2500);
+        dispatch(pushMessages({id:messages.length,type:'success',msg:'Product has been added to your cart.'}));
     }
 
     return (

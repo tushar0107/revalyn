@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { AddToCartBtn, LikeBtn, ShareBtn, SharePop } from "@/components/Buttons";
-import { apiurl } from "@/components/Utilities";
+import { AddToCartBtn, LikeBtn, ShareBtn } from "@/components/Buttons";
 import Link from "next/link";
 
+const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
 export async function generateMetadata(props:{params: Promise<{ id: string }>}){
     const { id } = await props.params;
@@ -46,8 +46,8 @@ export default async function ProductPage(props:{params: Promise<{ id: string }>
                     <div className="detail-head">
                         <h2>{product.name}</h2>
                         <div className="imgs">
-                            {/* <LikeBtn product_id={product.id}/>
-                            <ShareBtn/> */}
+                            <LikeBtn product_id={product.id}/>
+                            <ShareBtn/>
                         </div>
                     </div>
                     <h3 className="price"> ₹ {product.price} /-</h3>
@@ -75,7 +75,7 @@ export default async function ProductPage(props:{params: Promise<{ id: string }>
                                     image: product.image,
                                     quantity: 1
                                     },}} className="primary-btn order-btn">Buy Now</Link>
-                        <AddToCartBtn product_id={product}/>
+                        <AddToCartBtn product_id={product.id}/>
                     </div>
                 </div>
             </div>

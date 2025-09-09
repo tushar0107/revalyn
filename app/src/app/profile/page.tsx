@@ -9,11 +9,10 @@ import './profile.css';
 
 
 export default function Profile(){
-    const {user,isAuthenticated,} = useSelector((state:any)=>state.user);
+    const {user,isAuthenticated,} = useSelector((state:any)=>state);
     const dispatch = useDispatch();
     const [page,setPage] = useState('login');
     const [loading,setLoading] = useState(false);
-    // const {setLoading} = useContext(AppContext);
     const [passShow,setPassShow] = useState(false);
     const [formdata,setFormdata] = useState({
         first_name: '',
@@ -26,12 +25,9 @@ export default function Profile(){
     const [section,showSection] = useState('login');
     const [orders,setOrders] = useState([]);
 
-    const [messages,setMessages] = useState('');
-
 
     useEffect(()=>{
-        console.log(user);
-        if(isAuthenticated){
+        if(isAuthenticated && user){
             (async()=>{
                 try{
                     setLoading(true);

@@ -464,37 +464,48 @@ ul#menu-items li .menu-close {
   border: none;
 }
 
-#alert-messages {
-    z-index: 999;
-    flex-direction: column;
-    gap: 1rem;
-    max-width: 400px;
-    min-width: 300px;
-    display: flex;
-    position: fixed;
-    inset: calc(1rem + 64px) 1rem auto auto;
-  }
-#alert-messages .message{
-    padding: 1rem;
-    border-radius: 10px;
-    border: 2px solid;
-    font-weight: 500;
-    animation-name: fade-out;
-    animation-duration:  .4s;
-    animation-timing-function: ease-out;
-    animation-direction: normal;
+
+.alert-messages-container{
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+  position: fixed;
+  z-index: 10000;
+  right: 12px;
+  top: 12px;
+  transition: .4s ease;
 }
-#alert-messages .message.info{
+.alert-messages-container .message{
+  border: 2px solid #444;
+  background-color: lightgrey;
+  position: relative;
+  opacity: 1;
+  padding: 12px;
+  border-radius: 12px;
+  max-width: 470px;
+  flex: 1;
+}
+.alert-messages-container .message:nth-last-child(1){
+  animation: swipeOut .8s linear forwards;
+  animation-delay: 1.2s;
+}
+.alert-messages-container .message p{
+  font-weight: bold;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.alert-messages-container .message.info{
   border-color: #9f6b08;
   background-color: #fbde8191;
   color: #9f6b08;
 }
-#alert-messages .message.error{
+.alert-messages-container .message.error{
   background-color: #ffd0c1e6;
   border-color: #850404;
   color: #850404;
 }
-#alert-messages .message.success{
+.alert-messages-container .message.success{
     background-color: #eafbc8ed;
     border-color: #70a503;
     color: #70a503;
@@ -884,6 +895,7 @@ img.tiny-img{
 }
 
 .add-to-cart {
+  flex: 1;
 	width: 100%;
 	background: transparent;
 	color: #1a1a1a;
@@ -895,8 +907,12 @@ img.tiny-img{
 	cursor: pointer;
 	transition: all 0.3s ease;
 }
+.add-to-cart:disabled{
+  opacity: .3;
+  pointer-events: none;
+}
 
-.add-to-cart:hover {
+.add-to-cart:focus {
 	background: #1a1a1a;
 	color: white;
 	border-color: #1a1a1a;
@@ -1017,7 +1033,8 @@ img.tiny-img{
   padding: 1rem 0 0;
 }
 .detail-head{
-  display: flex;
+    display: grid;
+    grid-template-columns: 85% 15%;
   align-items: center;
   justify-content: space-between;
 }

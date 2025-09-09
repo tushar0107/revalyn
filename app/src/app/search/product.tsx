@@ -1,4 +1,6 @@
+'use client';
 import Link from "next/link";
+import { useState } from "react";
 
 interface ProductProps{
     product:any;
@@ -6,13 +8,15 @@ interface ProductProps{
 }
 
 const Product:React.FC<ProductProps> = ({product})=>{
+    const [liked,setLiked] = useState(false);
+
     return(
         <Link href={{ pathname: `/product/${product.id}`, query: { fromSearch: 'true' } }} className="product-card" key={product.key}>
             <div className="product-image">
                 <img src={product.image} className="product-img" alt={product.name}></img>
                 <div className="product-badge">New</div>
                 <button className="wishlist-btn">
-                <img src="/images/heart.png" alt="" />
+                {liked?<img src="/images/heart-pink.png" alt="" />:<img src="/images/heart.png" alt="" />}
                 </button>
             </div>
             <div className="product-info">

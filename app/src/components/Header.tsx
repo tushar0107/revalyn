@@ -1,27 +1,50 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useRouter } from "next/navigation";
+import axios from "axios";
+import { Message, UserState } from "./types";
+import { login, popMessages, pushMessages, updateCart } from "@/redux/UserSlice";
+
+const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
 export const Header = ()=>{
     const [searchText,setSearchText] = useState('');
     const [showSearch,setShowSearch] = useState('pop-out');
     const searchEle = useRef(null);
-    const router = useRouter();
     const dispatch = useDispatch();
-    const {user,cart} = useSelector((state:any)=>state.user);
-    const [loading, setLoading] = useState(false);
+    const {user,cart,messages} = useSelector((state:UserState)=>state.user);
 
+    useEffect(() => {
+        const userData = localStorage.getItem("userData");
+        if (userData && userData !== "undefined") {
+            dispatch(login(JSON.parse(userData)));
+        }
+    }, []);
+
+    useEffect(()=>{
+        console.log(user);
+        if(user){
+            axios.get(apiurl+`/cart/get/${user.id}`).then((res)=>{
+                dispatch(updateCart(res.data.result || []));
+            }).catch((err)=>{
+                dispatch(pushMessages({id:messages.length,type:'error',msg:'Error occured in fetching cart'}));
+            });
+        }
+    },[user]);
+
+    useEffect(() => {
+        let remover: any = null;
+
+        if (messages.length) {
+            remover = setTimeout(() => {
+                dispatch(popMessages());
+            }, 2000);
+        }
+
+        return () => {
+            clearTimeout(remover);
+        }
+    }, [messages.length]);
     
-
-    // close search bar
-    const closeSearch = ()=>{
-        setShowSearch('none');
-    }
-
-    const searchProduct = ()=>{
-        closeSearch();
-        router.push(`/search?term=${encodeURIComponent(searchText)}`)
-    }
 
     function opensearch(e:any){
         const searchForm:any = searchEle?.current;
@@ -53,8 +76,7 @@ export const Header = ()=>{
         <>
             <header className="header" id="header">
                 <div className="nav-container">
-                    {/* <a href="#" className="logo">REVALYN</a> */}
-                    <a href="#" className="logo">...</a>
+                    <a href="#" className="logo">REVALYN</a>
                     <nav>
                         <ul className="nav-menu">
                             <li><a href="#home">Home</a></li>
@@ -71,7 +93,7 @@ export const Header = ()=>{
                                 <path d="m21 21-4.35-4.35"/>
                             </svg>
                         </button>
-                        <a href="cart_checkout_pages.html" className="cart-icon">
+                        <a href="/cart" className="cart-icon">
                             <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path d="M6 6 A 4 4 0 0 1 18 6"/>
                                 <path d="M3 6 h18 l-2 13 H5 z"/>
@@ -101,6 +123,18 @@ export const Header = ()=>{
                     </button>
                 </form>
             </div>
+            {messages.length ?
+            <div className="alert-messages-container">
+                {messages.map((msg:Message,ind:number)=>{
+                    return (
+                        <div className={`message ${msg.type}`} key={ind}>
+                            <p>{msg.type}</p>
+                            <span>{msg.msg + " " + msg.id}</span>
+                        </div>
+                    )
+                })}
+            </div>
+            : null}
         </>
     )
 }

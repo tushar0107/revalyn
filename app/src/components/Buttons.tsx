@@ -1,18 +1,20 @@
 'use client';
 import axios from "axios";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import React, { useContext, useEffect, useState } from "react";
 import { apiurl } from "@/components/Utilities";
+import { UserState } from "./types";
+import { pushMessages } from "@/redux/UserSlice";
 
 interface PropsTypes{
     product_id: number;
 }
 
 export const LikeBtn:React.FC<PropsTypes> = ({product_id})=>{
-    const {user,token} = useSelector((state:any)=>state.user);
+    const {user,token} = useSelector((state:UserState)=>state.user);
     const [liked,setLiked] = useState(false);
     const [loading, setLoading] = useState(true);
-    console.log(product_id);
+    console.log('in liked button',product_id);
 
     //Add to cart button
     function likeProduct(e:any){
@@ -48,34 +50,42 @@ export const ShareBtn = ()=>{
 
     const sharePop = ()=>{}
     return(
-        <div onClick={sharePop}>
+        <div onClick={()=>sharePop()}>
             <img src="/images/share.png" alt=""></img>
         </div>
     )
 }
 
 export const AddToCartBtn:React.FC<PropsTypes> = ({product_id})=>{
-    const {user,token} = useSelector((state:any)=>state.user);
-    const [loading, setLoading] = useState(true);
+    const {user,token,messages} = useSelector((state:UserState)=>state.user);
+    const dispatch = useDispatch();
+    const [loading, setLoading] = useState(false);
     let quantity = 1;
 
     useEffect(()=>{
-        console.log('user',user);
+        console.log(user,token,messages);
     },[]);
+
     //Add to cart button
     function addToCart(){
-            setLoading(true);
+        setLoading(true);
         axios.post(apiurl+'/cart/add',{user_id:user.id,product_id:product_id,quantity:quantity},{'headers':{"Authorization":token}}).then((res)=>{
             console.log(res.data);
+            dispatch(pushMessages({id:messages.length,type:'success',msg:res.data.message}));
         }).catch(error=>{
             console.log(error);
+            dispatch(pushMessages({id:messages.length,type:'error',msg:error.res.data.message}));
         }).finally(()=>{
             setLoading(false);
         });
     }
 
     return (
-        <button className="border-btn add-to-cart" onClick={addToCart}>Add to Cart</button>
+        <button className="border-btn add-to-cart" onClick={()=>addToCart()} disabled={loading}>
+            {loading? 
+                <span>Loading</span>
+            : <span>Add to Cart</span>}
+        </button>
     );
 
 }
