@@ -73,30 +73,8 @@ export const Header = ()=>{
         }
     }
 
-    const searchForm = document.getElementById('search-form');
-    function opensearch(e:any){
-        let hidden = searchForm?.getAttribute('data-hidden');
-        if(hidden=='true'){
-            searchForm?.setAttribute('data-hidden','false');
-            searchForm?.classList.add('pop-in');
-            searchForm?.classList.remove('pop-out');
-        }else{
-            searchForm?.setAttribute('data-hidden','true');
-            searchForm?.classList.add('pop-out');
-            searchForm?.classList.remove('pop-in');
-        }
-    }
 
-    function closesearch(e:any){
-        if(e.target.tagName=="INPUT" || e.target.tagName=="FORM"){
-            e.preventDefault();
-        }else{
-            searchForm?.setAttribute('data-hidden','true');
-            searchForm?.classList.add('pop-out');
-            searchForm?.classList.remove('pop-in');
-        }
-    }
-
+    
 
     return (
         <>
