@@ -148,39 +148,6 @@ router.post('/admin/products',async(req,res)=>{
 	}
 });
 
-router.post('/admin/products/add', async (req, res) => {
-	const {name,description,price,image,stock,category} = req.body;
-	try{
-		await client.query('BEGIN');
-		const slug = name.toLowerCase().replaceAll(' ', '-');
-		const productInsertQuery = `
-			INSERT INTO products(name, description, price, stock, image, slug)
-			VALUES ($1, $2, $3, $4, $5, $6) RETURNING id;`;
-		const productValues = [name, description, price, stock ?? 0, image, slug];
-		const productResult = await client.query(productInsertQuery, productValues);
-
-		if (category && productResult.rows.length > 0) {
-			const prod_id = productResult.rows[0].id;
-
-			const catValues = category.map((_, i) => `($1, $${i + 2})`).join(", ");
-			const catQuery = `INSERT INTO product_categories(product_id, category_id) VALUES ${catValues}`;
-			await client.query(catQuery, [prod_id, ...category]);
-		}
-
-		await client.query('COMMIT');
-		res.status(200).json({
-			status: true,
-			result: "Product added successfully",
-		});
-	}catch(error){
-  		await client.query('ROLLBACK');
-		res.status(500).json({
-			status:false,
-			message:'Unexpected server error',
-			servermessage: error.message
-		});
-	}
-});
 
 router.post('/admin/products/update', async (req, res) => {
 	try{
@@ -259,45 +226,6 @@ router.post('/admin/orders',async(req,res)=>{
 	}
 });
 
-router.post('/admin/categories',async(req,res)=>{
-	try{
-		const query = `SELECT * FROM categories WHERE 
-				${req.body.search ? `name ILIKE '%${req.body.search}%' AND` : ''} 1=1 
-				${req.body.limit ? ` LIMIT ${req.body.limit} ` : ''} 
-				${req.body.page ? ` OFFSET ${req.body.page} ` : ''};`;
-		const result = await pool.query(query);
-		if(result.rows){
-			res.status(200).json({
-				status: true,
-				result: result.rows
-			});
-		}
-	}catch(error){
-		res.status(500).json({
-			status:false,
-			message: 'Unexpected server error',
-			servermessage: error.message
-		});
-	}
-});
-
-router.post('/admin/categories/add',async(req,res)=>{
-	try{
-		const result = await pool.query(`INSERT INTO categories(name) VALUES('${req.body.name}');`);
-		if(result.rows){
-			res.status(200).json({
-				status: true,
-				result: result.rows
-			});
-		}
-	}catch(error){
-		res.status(500).json({
-			status:false,
-			message: 'Unexpected server error',
-			servermessage: error.message
-		});
-	}
-});
 
 router.post('/admin/categories/delete',async(req,res)=>{
 	try{

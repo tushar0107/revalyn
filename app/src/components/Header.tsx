@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
 import axios from "axios";
 import { Message, UserState } from "./types";
 import { login, popMessages, pushMessages, updateCart } from "@/redux/UserSlice";
@@ -12,6 +13,7 @@ export const Header = ()=>{
     const searchEle = useRef(null);
     const dispatch = useDispatch();
     const {user,cart,messages} = useSelector((state:UserState)=>state.user);
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
         const userData = localStorage.getItem("userData");
@@ -115,7 +117,7 @@ export const Header = ()=>{
                         <circle cx="11" cy="11" r="8"/>
                         <path d="m21 21-4.35-4.35"/>
                     </svg>
-                    <input type="search" name="term" onChange={(e)=>setSearchText(e.target.value)}></input>
+                    <input type="search" name="term"></input>
                     <button type="submit" className="arrow-icon">
                         <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M6 12 L22 12 M16 7 L22 12 M16 17 L22 12"/>

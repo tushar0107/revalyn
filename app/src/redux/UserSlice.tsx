@@ -2,6 +2,7 @@ import { Message, UserState } from "@/components/types";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 
+
 const initialState:UserState = {
     user: null,
     token: '',
@@ -42,6 +43,10 @@ const UserSlice = createSlice({
         },
         setloading(state:UserState,action:PayloadAction<{loading:boolean}>){
             state.loading = action.payload.loading;
+        },
+        addAddress(state:any,action:PayloadAction<{address:string}>){
+            state.addresses = [...state.addresses,action.payload.address];
+            return state;
         },
         popMessages(state:UserState){
             state.messages = state.messages.splice(0,-1);

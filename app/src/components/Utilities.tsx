@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from "react";
 
-export const apiurl = 'http://localhost:8888/.netlify/functions/api';
+export const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
 interface Message{
   type:string;

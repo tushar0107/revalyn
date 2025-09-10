@@ -1,24 +1,27 @@
 import { supabase } from "../App";
 
 
-export const fileUpload = async(file)=>{
+export const fileUpload = async(files)=>{
     // const file = image;
-    const fileExt = file.name.split(".").pop();
-    const slug = file.name.toLowerCase().replaceAll(" ","-");
-    const filename = `${slug}.${fileExt}`;
-    const filePath = `private/products/${filename}`;
+    let allFiles = [];
 
-    const {data,error} = await supabase.storage.from("revalyn").upload(filePath,file);
-    console.log("data",data);			
-    if(error){
-        alert("Image Upload failed");
-        return;
+    for(let i=0;i<files.length;i++){
+        const fileExt = files[i].name.split(".").pop();
+        const slug = files[i].name.toLowerCase().replaceAll(" ","-");
+        const filename = `${slug}.${fileExt}`;
+        const filePath = `private/products/${filename}`;
+        
+        const {data,error} = await supabase.storage.from("revalyn").upload(filePath,files[i]);
+        if(error){
+            alert("Image Upload failed");
+            return;
+        }
+        
+        const {data: publicUrlData} = supabase.storage.from("revalyn").getPublicUrl(filePath);
+        if(data && publicUrlData){
+            allFiles.push(data);
+        }else{
+        }
     }
-
-    const {data: publicUrlData} = supabase.storage.from("revalyn").getPublicUrl(filePath);
-    if(data && publicUrlData){
-        return publicUrlData.publicUrl;
-    }else{
-        return null;
-    }
+    return allFiles;
 }

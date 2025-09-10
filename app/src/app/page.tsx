@@ -1,16 +1,25 @@
 'use client';
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { addToCart, login, pushMessages } from "@/redux/UserSlice";
+import { Footer } from "@/components/Footer";
 import "./home.css";
-import { UserState } from "@/components/types";
-
+import axios from "axios";
+import { apiurl } from "@/components/Utilities";
 
 export default function Home() {
-    const {user,messages} = useSelector((state:UserState)=>state);
-
+    
     const dispatch = useDispatch();
-
+    const {cart,messages} = useSelector((state:any)=>state.user);
+    const [latest,setLatest] = useState([]);
+    
+    useEffect(()=>{
+        axios.get(apiurl+'/storefront-content').then((res)=>{
+            setLatest(res.data.result || []);
+        }).catch((err)=>{
+            console.log(err);
+        });
+    },[]);
 
     function insertToCart(productName:string, price:number) {
         dispatch(addToCart({cart_id:price}));
@@ -38,54 +47,7 @@ export default function Home() {
                         <p className="section-subtitle">Carefully selected pieces for the modern wardrobe</p>
                     </div>
                     <div className="products-grid">
-                        <div className="product-card" onClick={()=>insertToCart('Nike Shoes', 189)}>
-                            <div className="product-image">
-                                <img src="Nike Shoes.jpg" alt="Nike Shoes"></img>
-                                <div className="product-badge">New</div>
-                                <button className="wishlist-btn">♡</button>
-                            </div>
-                            <div className="product-info">
-                                <div className="product-brand">Nike</div>
-                                <h3 className="product-title">Nike Fit Shoes</h3>
-                                <div className="product-price">
-                                    <span className="current-price">3200</span>
-                                </div>
-                                <button className="add-to-cart">Add to Cart</button>
-                            </div>
-                        </div>
-
-                        <div className="product-card" onClick={()=>insertToCart('Wool Coat', 349)}>
-                            <div className="product-image">
-                                <img src="smartwatch white color.jpg" alt="Wool Coat"></img>
-                                <div className="product-badge">New</div>
-                                <button className="wishlist-btn">♡</button>
-                            </div>
-                            <div className="product-info">
-                                <div className="product-brand">Minimalist</div>
-                                <h3 className="product-title"></h3>
-                                <div className="product-price">
-                                    <span className="current-price">$349</span>
-                                </div>
-                                <button className="add-to-cart">Add to Cart</button>
-                            </div>
-                        </div>
-
-                        <div className="product-card" onClick={()=>insertToCart('Leather Handbag', 279)}>
-                            <div className="product-image">
-                                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=400&fit=crop" alt="Leather Handbag"></img>
-                                <div className="product-badge">Trending</div>
-                                <button className="wishlist-btn">♡</button>
-                            </div>
-                            <div className="product-info">
-                                <div className="product-brand">Craft</div>
-                                <h3 className="product-title">Italian Leather Handbag</h3>
-                                <div className="product-price">
-                                    <span className="current-price">$279</span>
-                                </div>
-                                <button className="add-to-cart">Add to Cart</button>
-                            </div>
-                        </div>
-
+                        
                         <div className="product-card" onClick={()=>insertToCart('Cashmere Sweater', 229)}>
                             <div className="product-image">
                                 <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=300&h=400&fit=crop" alt="Cashmere Sweater"></img>
@@ -101,6 +63,7 @@ export default function Home() {
                                 <button className="add-to-cart">Add to Cart</button>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </section>
@@ -120,7 +83,7 @@ export default function Home() {
                 </div>
             </section>
 
-            <section className="sale-section" id="sale">
+            {/* <section className="sale-section" id="sale">
                 <div className="container">
                     <div className="sale-content">
                         <h2>Limited Time Sale</h2>
@@ -153,7 +116,7 @@ export default function Home() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             <section className="newsletter">
                 <div className="container">

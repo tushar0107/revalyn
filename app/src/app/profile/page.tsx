@@ -1,15 +1,16 @@
 'use client';
 import { apiurl } from "@/components/Utilities";
-import { login } from "@/redux/UserSlice";
+import { login, logout } from "@/redux/UserSlice";
 import axios from "axios";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import './profile.css';
+import { UserState } from "@/components/types";
 
 
 export default function Profile(){
-    const {user,isAuthenticated,} = useSelector((state:any)=>state);
+    const {user,isAuthenticated} = useSelector((state:UserState)=>state.user);
     const dispatch = useDispatch();
     const [page,setPage] = useState('login');
     const [loading,setLoading] = useState(false);
@@ -27,6 +28,8 @@ export default function Profile(){
 
 
     useEffect(()=>{
+        console.log(user,isAuthenticated);
+        showSection('profile');
         if(isAuthenticated && user){
             (async()=>{
                 try{
@@ -224,6 +227,7 @@ export default function Profile(){
                                         <input type="tel" value={user?.phone} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
                                     </div>
                                     <button className="btn" onClick={()=>saveProfile()}>Save Changes</button>
+                                    <button className="btn secondary-btn" onClick={()=>dispatch(logout())}>Logout</button>
                                 </div>
                             </div>:null}
 
