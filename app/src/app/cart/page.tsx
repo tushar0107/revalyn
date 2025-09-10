@@ -11,24 +11,13 @@ import { useDispatch, useSelector } from "react-redux";
 export default function Cart(){
     const {user,cart} = useSelector((state:any)=>state.user);
     const dispatch = useDispatch()
-    // const {loading,setLoading,message,setMessage} = useContext(AppContext);
     const [loading,setLoading] = useState(false);
     const [products,setProducts] = useState<any>(cart);
 
 
     useEffect(()=>{
-        console.log(user);
-        if(user){
-            setLoading(true);
-            axios.get(apiurl+'/cart/get/'+user.id,{'headers':{"Authorization":user.token}}).then((res)=>{
-                dispatch(updateCart(res.data.result));
-            }).catch((error)=>{
-                console.log(error.response);
-            }).finally(()=>{
-                setLoading(false);
-            });
-        }
-    },[user]);
+        console.log(cart);
+    },[cart]);
 
     const submitConfirmation = (id:any)=>{}
 
@@ -45,7 +34,7 @@ export default function Cart(){
     }
 
     const updateQuantity = (e:any,ind:any,cart_id:any,action:any)=>{
-        e.preventDefault();
+        console.log('clicked');
         const updated = products.map((product:any, index:any) => {
             if (index !== ind) return product;
 
@@ -73,13 +62,9 @@ export default function Cart(){
             };
         });
         setProducts(updated);
-        dispatch(updateCart(updated));
+        // dispatch(updateCart(updated));
     }
 
-
-    useEffect(()=>{
-        console.log('cart',cart);
-    },[cart]);
 
 
     return (
@@ -89,10 +74,10 @@ export default function Cart(){
                 {
                     cart.length && cart.map((product:any,ind:any)=>{
                         return(
-                        <Link href={{ pathname: `/product/${product.id}`, query: { fromSearch: 'false' } }} className="cart-product" key={ind}>
+                        <div className="cart-product" key={ind}>
                             <img src={product.image} alt="" className="product-img"></img>
                             <div className="cart-details">
-                                <p className="product-name">{product.name.slice(0,70)}</p>
+                                <Link href={{ pathname: `/product/${product.id}`}}><p className="product-name">{product.name.slice(0,70)}</p></Link>
                                 <div className="modify-action-btns">
                                     <p className="product-price">{product.price}/-</p>
                                     <div className="modify-quantity"> 
@@ -103,7 +88,7 @@ export default function Cart(){
                                     </div>
                                 </div>
                             </div>
-                        </Link>);
+                        </div>);
                     }) || null
                 }
             </div>
@@ -122,7 +107,7 @@ export default function Cart(){
         </div>
         <div id="modal-cnf-btn">
             <button id="cancel-modal" className="cancel-btn btn">Cancel</button>
-            <button id="confirm-btn" className="btn primary-btn" onClick={()=>submitConfirmation(user.id)}>Confirm</button>
+            <Link id="confirm-btn" className="btn primary-btn" href="/checkout">Confirm</Link>
         </div>
     </div>
     </>

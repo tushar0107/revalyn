@@ -20,6 +20,7 @@ export const AdminCreateProduct = ()=>{
     const {token} = useSelector((state)=>state.user);
 
     const [product, setProduct] = useState({name:'',description:'',price:'',image:null,category:[]});
+	const [productFiles,setProductFiles] = useState([]);
 	const [imagePreviews,setImagePreviews] = useState([]);
     const [openPop,setOpenPop] = useState(false);
     const [categoryName,setCategoryName] = useState('');
@@ -45,6 +46,7 @@ export const AdminCreateProduct = ()=>{
 
 	const handleImage = async(e)=>{
 		const files = Array.from(e.target.files).splice(0,5);
+		setProductFiles(files);
 		const base64images = await Promise.all(files.map(filetobase64));
 		setImagePreviews(base64images);
 		setProduct({...product,image:e.target.files[0]});
@@ -74,12 +76,12 @@ export const AdminCreateProduct = ()=>{
 				}
 			});
 			setLoading(true);
-			const fileurl = await fileUpload(product.image);
-						
-			obj['image'] = fileurl;
-			console.log('formdata: ',obj);
+
+			const fileurls = await fileUpload(productFiles);
+			console.log(fileurls);
 			
-			if(fileurl){
+			if(fileurls){
+				obj['images'] = fileurls;
 				const response = await axios.post(apiUrl+`/admin/products/add`, obj,{'headers':{"Authorization":token},}).then((res)=>{
 					console.log("response",response.data);
 					if(response.data.status){

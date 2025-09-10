@@ -1,15 +1,24 @@
+import { Message, UserState } from "@/components/types";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+
+
+const initialState:UserState = {
+    user: null,
+    token: '',
+    isAuthenticated: false,
+    cart: [],
+    loading: false,
+    messages: []
+}
+
+function saveData(data:UserState){
+    localStorage.setItem('userData',JSON.stringify(data));
+}
 
 const UserSlice = createSlice({
     name: 'user',
-    initialState: {
-        user: null,
-        token: '',
-        isAuthenticated: false,
-        cart: [],
-        loading: false,
-        messages: []
-    },
+    initialState: initialState,
     reducers:{
         login(state,action){
             state.user = action.payload;
@@ -22,32 +31,31 @@ const UserSlice = createSlice({
             state.user = null;
             state.token = '';
         },
-        addToCart(state:any,action:PayloadAction<any>){
+        addToCart(state:UserState,action:PayloadAction<any>){
             const arr = state.cart.filter((ele:any)=>ele.cart_id!=action.payload.cart_id);
             if(arr.length==0){
                 state.cart.push(action.payload);
             }
-            return state
+            saveData({...state});
         },
-        updateCart(state:any,action:PayloadAction<any>){
-            console.log(action);
+        updateCart(state:UserState,action:PayloadAction<any>){
             state.cart = action.payload;
         },
-        setloading(state:any,action:PayloadAction<{loading:boolean}>){
+        setloading(state:UserState,action:PayloadAction<{loading:boolean}>){
             state.loading = action.payload.loading;
         },
-        addMessage(state:any,action:PayloadAction<{type:string,msg:string}>){
-            console.log(action.payload);
-            let arr = state.messages;
-            arr.push({...action.payload});
-            state.messages = arr;
+        addAddress(state:any,action:PayloadAction<{address:string}>){
+            state.addresses = [...state.addresses,action.payload.address];
+            return state;
         },
-        popMessage(state:any){
-            let arr = [...state.messages];
-            state.messages = arr.shift();
+        popMessages(state:UserState){
+            state.messages = state.messages.splice(0,-1);
+        },
+        pushMessages(state:UserState,action:PayloadAction<Message>){
+            state.messages = [action.payload,...state.messages];
         }
     }
 });
 
-export const {login, logout, addToCart,updateCart, setloading,addMessage,popMessage} = UserSlice.actions;
+export const {login, logout, addToCart,updateCart, setloading, popMessages, pushMessages} = UserSlice.actions;
 export default UserSlice.reducer;

@@ -105,7 +105,7 @@ const jwtVerifyUser = (req,res,next)=>{
 
 app.use('/.netlify/functions/api/', productRoutes);
 app.use('/.netlify/functions/api/', authRoutes);
-app.use('/.netlify/functions/api/',jwtVerify, adminRoutes);
+app.use('/.netlify/functions/api/', adminRoutes);
 
 
 const server = http.createServer(app);

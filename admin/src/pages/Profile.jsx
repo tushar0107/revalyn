@@ -123,11 +123,9 @@ export const Profile = ()=>{
         }else{
             return(
                 <div id="login-modal">
+                    <SupabaseAuth/>
                     <h3>Login</h3>
-                    <div id="form">
-                        {/* {%for message in messages%} */}
-                        {/* <span>{message}</span> */}
-                        {/* {% endfor %} */}
+                    {/* <div id="form">
                         <input type="number" name="phone" placeholder="Enter mobile" value={formdata.phone} onChange={(e)=>handleChange(e)} required></input>
                         <div htmlFor="password" className="password-toggle">
                             <input type={passShow?"text":"password"} name="password" id="password" value={formdata.password} onChange={(e)=>handleChange(e)} className="password input" placeholder="Enter Password" required></input>
@@ -136,7 +134,7 @@ export const Profile = ()=>{
                         <button type="submit" className="btn submit primary-btn" onClick={()=>handleLogin()}>Login</button>
                         <h3>OR</h3>
                         <button type="button" className="sign-up-btn btn primary-btn" id="sign-up-show" onClick={()=>setPage('register')}>Sign Up</button>
-                    </div>
+                    </div> */}
                 </div>
             );
         }

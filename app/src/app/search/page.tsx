@@ -1,20 +1,13 @@
-// app/search/page.tsx
+// app/search/page.tsx (SEO-friendly)
 import Link from 'next/link';
-import Image from 'next/image';
+import Product from './product';
 
 const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
-// const apiurl = process.env.API_URL; // No NEXT_PUBLIC needed since SSR
-
-export async function generateMetadata({ searchParams }: { searchParams: Promise<{ term?: string }> }) {
-	const { term } = await searchParams;
-	return {
-		title: term ? `Search results for "${term}" | My E-Commerce` : 'Search Products | My E-Commerce',
-		description: term
-			? `Find the best "${term}" products in our store.`
-			: 'Find the best products matching your search.',
-	};
-}
+export const metadata = {
+	title: 'Search Products | My E-Commerce',
+	description: 'Find the best products matching your search.',
+};
 
 async function fetchSearchResults(term: string | null) {
 	if (!term) return [];
@@ -22,41 +15,40 @@ async function fetchSearchResults(term: string | null) {
 		method: 'POST',
 		body: JSON.stringify({ text: term, limit: 10, offset: 0 }),
 		headers: { 'Content-Type': 'application/json' },
-		cache: 'no-store', // Forces SSR
+		cache: 'no-store',
 	});
-	console.log('api response:', res);
 	const data = await res.json();
-	return data.result || [];
+	return data.result;
 }
 
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ term: string }> }) {
-	const { term } = await searchParams;
-	const products: any = term ? await fetchSearchResults(term) : [];
+console.log('in page.tsx');
 
-	if (!term) {
-		return (
-			<div className="container">
-				<h2>Please enter a search term.</h2>
-			</div>
-		);
-	}
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ term: string }> }) {
+	const params = await searchParams;
+	const products = await fetchSearchResults(params.term);
 
 	return (
-		<div id="products-container">
-			{products.length === 0 && <p>No results found for "{term}"</p> ||
-
-				products?.map((prod: any) => (
-					<Link
-						href={{ pathname: `/product/${prod.id}`, query: { fromSearch: 'true' } }}
-						className="product-card"
-						key={prod.id}>
-						<Image src={prod.image} alt={prod.name} width={200} height={200} />
-						<div className="product-details">
-							<span className="price">{prod.price}/-</span>
-							<span className="product-name">{prod.name}</span>
+		<>
+			<div id="products-container">
+				{products?.map((product: any, ind: number) => (
+					<Link href={{ pathname: `/product/${product.id}`, query: { fromSearch: 'true' } }} className="product-card" key={ind}>
+						<div className="product-image">
+							<img src={product.image} className="product-img" alt={product.name}></img>
+							<div className="product-badge">New</div>
+							<button className="wishlist-btn">
+								<img src="/images/heart.png" alt="" />
+							</button>
+						</div>
+						<div className="product-info">
+							<h3 className="product-title">{product.name}</h3>
+							<div className="product-price">
+								<span className="price">{product.price}/-</span>
+							</div>
+							<button className="add-to-cart">Add to Cart</button>
 						</div>
 					</Link>
 				))}
-		</div>
+			</div>
+		</>
 	);
 }

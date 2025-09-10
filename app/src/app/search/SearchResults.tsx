@@ -28,6 +28,7 @@ const SearchResults = () => {
     }
   useEffect(() => {
     // Simulate fetching from API
+    console.log('in search paage');
     searchProduct();
   }, [term, sort]);
 

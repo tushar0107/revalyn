@@ -1,5 +1,4 @@
 
-
 export const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
 interface Message{
