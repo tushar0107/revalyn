@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import './page.css';
 import { pushMessages, updateCart } from "@/redux/UserSlice";
 import { apiurl } from "@/components/Utilities";
+import Link from "next/link";
 
 
 export default function Cart(){
@@ -194,7 +195,7 @@ export default function Cart(){
                                     </div>
                                     
                                     <button className="btn-primary" onClick={()=>proceedToCheckout()}>Proceed to Checkout</button>
-                                    <a href="#" className="btn-secondary">Continue Shopping</a>
+                                    <Link href="#" className="btn-secondary">Continue Shopping</Link>
                                 </div>
                             </div>
                         || 
@@ -202,7 +203,7 @@ export default function Cart(){
                             <div className="empty-cart-icon">🛍️</div>
                             <h3>Your cart is empty</h3>
                             <p>Add some beautiful items to get started</p>
-                            <a href="/" className="btn-primary" style={{maxWidth: '300px', margin: '30px auto'}}>Start Shopping</a>
+                            <Link href="/" className="btn-primary" style={{maxWidth: '300px', margin: '30px auto'}}>Start Shopping</Link>
                         </div>}
 
                         

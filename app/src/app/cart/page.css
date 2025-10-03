@@ -131,7 +131,7 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 60px;
-            align-items: start;
+            align-items: flex-start;
         }
 
         .cart-items {
@@ -378,7 +378,7 @@
             display: grid;
             grid-template-columns: 1.5fr 1fr;
             gap: 80px;
-            align-items: start;
+            align-items: flex-start;
         }
 
         .checkout-form {

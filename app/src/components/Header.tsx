@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import { Message, UserState } from "./types";
 import { login, popMessages, pushMessages, updateCart } from "@/redux/UserSlice";
+import Link from "next/link";
 
 const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
@@ -63,14 +64,14 @@ export const Header = ()=>{
         <>
             <header className="header" id="header">
                 <div className="nav-container">
-                    <a href="/" className="logo">REVALYN</a>
+                    <Link href="/" className="logo">REVALYN</Link>
                     <nav>
                         <ul className="nav-menu">
-                            <li><a href="/">Home</a></li>
-                            <li><a href="/">Collections</a></li>
-                            <li><a href="/">Women</a></li>
-                            <li><a href="/">Men</a></li>
-                            <li><a href="/">Sale</a></li>
+                            <li><Link href="/">Home</Link></li>
+                            <li><Link href="/">Collections</Link></li>
+                            <li><Link href="/">Women</Link></li>
+                            <li><Link href="/">Men</Link></li>
+                            <li><Link href="/">Sale</Link></li>
                         </ul>
                     </nav>
                     <div className="nav-actions">
@@ -80,19 +81,19 @@ export const Header = ()=>{
                                 <path d="m21 21-4.35-4.35"/>
                             </svg>
                         </button>
-                        <a href="/cart" className="cart-icon">
+                        <Link href="/cart" className="cart-icon">
                             <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path d="M6 6 A 4 4 0 0 1 18 6"/>
                                 <path d="M3 6 h18 l-2 13 H5 z"/>
                             </svg>
                             <div className="cart-count" id="cartCount">{cart.length}</div>
-                        </a>
-                        <a href="/profile" className="user-icon">
+                        </Link>
+                        <Link href="/profile" className="user-icon">
                             <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle cx="12" cy="6" r="5"/>
                                 <path d="M2 20 A 11 11 0 0 1 22 20"/>
                             </svg>
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </header>
