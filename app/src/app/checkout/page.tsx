@@ -1,9 +1,9 @@
 'use client';
-import { useContext, useEffect, useState } from "react";
-import { useSelector } from "react-redux"
+import { useState } from "react";
+import { useSelector } from "react-redux";
 import axios from "axios";
 import { apiurl } from "@/components/Utilities";
-import { useSearchParams } from "next/navigation";
+import Image from "next/image";
 
 
 export default function Checkout (){
@@ -14,25 +14,9 @@ export default function Checkout (){
     const [discount,setDiscount] = useState(0);
     const [loading, setLoading] = useState(false);
     
-    const searchParams = useSearchParams();
-    const id = searchParams.get('id');
-    const name = searchParams.get('name');
-    const price = searchParams.get('price');
-    const image = searchParams.get('image');
-    const quantity = searchParams.get('quantity');
-    const isCart:any = searchParams.get('cart');
     
-    const [orderProducts,setOrderProducts] = useState<any>([]);
+    const [orderProducts,setOrderProducts] = useState<any>(cart);
 
-    useEffect(()=>{
-        console.log('cart',cart);
-        console.log('iscart',isCart);
-        if(isCart){
-            setOrderProducts(cart);
-        }else{
-            setOrderProducts([{id:id,name:name,price:price,image:image,quantity:quantity}]);
-        }
-    },[]);
 
     const updateQuantity = (e:any,ind:any,action:any)=>{
         e.preventDefault();
@@ -139,6 +123,7 @@ export default function Checkout (){
             <button id="confirm-btn" className="btn btn-blue" onClick={()=>{}}>Confirm</button>
         </div>
     </div>
+    {loading}
     </>
     );
 }

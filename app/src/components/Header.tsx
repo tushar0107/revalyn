@@ -15,23 +15,7 @@ export const Header = ()=>{
     const {user,cart,messages} = useSelector((state:UserState)=>state.user);
     const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
-        const userData = localStorage.getItem("userData");
-        if (userData && userData !== "undefined") {
-            dispatch(login(JSON.parse(userData)));
-        }
-    }, []);
 
-    useEffect(()=>{
-        console.log(user);
-        if(user){
-            axios.get(apiurl+`/cart/get/${user.id}`).then((res)=>{
-                dispatch(updateCart(res.data.result || []));
-            }).catch((err)=>{
-                dispatch(pushMessages({id:messages.length,type:'error',msg:'Error occured in fetching cart'}));
-            });
-        }
-    },[user]);
 
     useEffect(() => {
         let remover: any = null;
@@ -50,7 +34,7 @@ export const Header = ()=>{
 
     function opensearch(e:any){
         const searchForm:any = searchEle?.current;
-        let hidden = searchForm?.getAttribute('data-hidden');
+        const hidden = searchForm?.getAttribute('data-hidden');
         if(hidden=='true'){
             searchForm?.setAttribute('data-hidden','false');
             searchForm?.classList.add('pop-in');
@@ -74,20 +58,19 @@ export const Header = ()=>{
     }
 
 
-    
 
     return (
         <>
             <header className="header" id="header">
                 <div className="nav-container">
-                    <a href="#" className="logo">REVALYN</a>
+                    <a href="/" className="logo">REVALYN</a>
                     <nav>
                         <ul className="nav-menu">
-                            <li><a href="#home">Home</a></li>
-                            <li><a href="#collections">Collections</a></li>
-                            <li><a href="#women">Women</a></li>
-                            <li><a href="#men">Men</a></li>
-                            <li><a href="#sale">Sale</a></li>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/">Collections</a></li>
+                            <li><a href="/">Women</a></li>
+                            <li><a href="/">Men</a></li>
+                            <li><a href="/">Sale</a></li>
                         </ul>
                     </nav>
                     <div className="nav-actions">

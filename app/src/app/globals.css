@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -10,12 +12,6 @@
   }
 }
 
-body {
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
 
 * {
   box-sizing: border-box;
@@ -34,7 +30,7 @@ a {
   }
 } */
 :root {
-  --font: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font: "Geist", sans-serif;
 	--primary: #1a1a1a;
 	/* --primary: #646cff; */
 	--primarybgcolor:#eee;
@@ -46,6 +42,16 @@ a {
   --text-primary: #1b1b1b;
 }
 
+body {
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
 
 /* Header */
 .header {
@@ -497,7 +503,7 @@ ul#menu-items li .menu-close {
   position: fixed;
   z-index: 10000;
   right: 12px;
-  top: 12px;
+  top: 76px;
   transition: .4s ease;
 }
 .alert-messages-container .message{
@@ -864,14 +870,10 @@ img.tiny-img{
 	position: relative;
 }
 
-.product-card:hover {
-	transform: translateY(-5px);
-}
-
 .product-image {
 	position: relative;
 	overflow: hidden;
-	aspect-ratio: 3/4;
+	aspect-ratio: 5/6;
 	margin-bottom: 20px;
 }
 

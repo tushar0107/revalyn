@@ -1,6 +1,7 @@
 // app/search/page.tsx (SEO-friendly)
 import Link from 'next/link';
 import Product from './product';
+import Image from 'next/image';
 
 const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
@@ -21,7 +22,6 @@ async function fetchSearchResults(term: string | null) {
 	return data.result;
 }
 
-console.log('in page.tsx');
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ term: string }> }) {
 	const params = await searchParams;
@@ -36,7 +36,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 							<img src={product.image} className="product-img" alt={product.name}></img>
 							<div className="product-badge">New</div>
 							<button className="wishlist-btn">
-								<img src="/images/heart.png" alt="" />
+								<img src="/images/heart.png" alt=""></img>
 							</button>
 						</div>
 						<div className="product-info">

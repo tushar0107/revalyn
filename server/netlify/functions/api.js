@@ -3,13 +3,17 @@ const serverless = require('serverless-http');
 const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const http = require("http");
+const dotenv = require('dotenv');
+
+dotenv.config();
 
 const productRoutes = require('../routes/app');
 const adminRoutes = require('../routes/admin');
 const authRoutes = require('../routes/auth');
 
 var corsOptions = {
-    origin: '*',
+    origin: ["http://localhost:3000", "https://tutorial-1234.netlify.app"],
+    credentials: true,
     methods : ['GET','POST'],
     allowedHeaders: ['Content-Type', 'Authorization'],
 };

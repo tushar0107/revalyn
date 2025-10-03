@@ -2,9 +2,11 @@ const express = require('express');
 const router = express.Router();
 const {Pool} = require('pg');
 const bcrypt = require('bcrypt');
+const dotenv = require('dotenv');
 
 const {createClient} = require('@supabase/supabase-js');
 
+dotenv.config();
 
 const supabase_anon_key = process.env.ANNONKEY;
 const supabase_url = process.env.SUPABASEURL;

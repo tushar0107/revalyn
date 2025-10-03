@@ -136,10 +136,6 @@
 	border-bottom: none;
 }
 
-.menu-item:hover {
-	color: #1a1a1a;
-	padding: 1rem 1rem;
-}
 
 .menu-item.active {
 	color: #1a1a1a;
@@ -286,6 +282,9 @@
 	background: #1a1a1a;
 	color: white;
 }
+.profile-actions{
+	display: flex;
+}
 
 /* Animations */
 @keyframes fadeInUp {
@@ -325,12 +324,17 @@
 	0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
 	100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
 }
-
+@media screen and (min-width:767px) {
+	.menu-item:hover {
+		color: #1a1a1a;
+		padding: 1rem 1rem;
+	}
+}
 /* Responsive */
 @media (max-width: 768px) {
 	.dashboard-grid {
-		grid-template-columns: 1fr;
-		gap: 2rem;
+		display: flex;
+		gap: 1rem;
 	}
 
 	.nav-links {
@@ -344,6 +348,26 @@
 
 	.profile-info h1 {
 		font-size: 2rem;
+	}
+	
+	.sidebar .menu-item span.menu-text {
+		display: none;
+	}
+
+	.card {
+		padding: 1rem;
+	}
+	.profile-menu-heading{
+		display: none;
+	}
+	.menu-icon{
+		margin-right: 0;
+	}
+	.profile-actions .btn{
+		padding: .8rem 1rem;
+	}
+	.menu-item.active:before{
+		left: -1rem;
 	}
 }
 

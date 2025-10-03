@@ -4,23 +4,19 @@ const {Pool} = require('pg');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
+const nodemailer = require('nodemailer');
 
 dotenv.config();
 
-// const pool = new Pool({
-//   host: process.env.HOST,
-//   user: process.env.DBUSER,
-//   password: process.env.PASSWORD,
-//   database: process.env.DATABASE,
-//   port: process.env.PORT,
-//   ssl: {rejectUnauthorized:false}
-// });
 
 const host = process.env.HOST;
 const user = process.env.DBUSER;
 const password = process.env.PASSWORD;
 const database = process.env.DATABASE;
 const port = process.env.PORT;
+const salt = process.env.SALT;
+const zoho_mail = process.env.ZOHO_MAIL;
+const zoho_pass = process.env.ZOHO_PASS;
 
 const uri = 'postgresql://'+user+':'+password+'@'+host+':'+port+'/'+database
 
@@ -31,12 +27,49 @@ const pool = new Pool({
 	}
 })
 
-const salt = process.env.SALT;
+const transport = nodemailer.createTransport({
+	host: "smtp.zoho.in",
+	port: 465,
+	secure: true,
+	auth: {
+		user: zoho_mail,
+		pass: zoho_pass
+	}
+});
+function orderMailText(customer_name,order_id,order_date,order_amount,){
+	return `Hi ${customer_name},
+
+Thank you for your order with Revalyn! 🎁  
+We’re excited to let you know that we’ve received your order and it is now being processed.  
+
+🛒 Order Details:  
+Order ID: ${order_id}  
+Order Date: ${order_date}  
+Total Amount: ${order_amount}  
+
+You will receive another email once your items have been shipped.  
+You can also track your order anytime by logging into your account.  
+
+If you have any questions, feel free to reply to this email or contact our support team at [support@yourdomain.com].  
+
+Thank you for choosing REVALYN!  
+We can’t wait to deliver happiness to your doorstep. 💙  
+
+Warm regards,  
+Team REVALYN  `
+}
 
 router.get('/app',async(req,res)=>{
+	let info = await transport.sendMail({
+      from: `${zoho_mail}`,
+      to: 'tushardasare1701@gmail.com',
+      subject: 'This is a Test Subject',
+      text: orderMailText('Tushar Dasare','ZX-57657',new Date().toString(),4567),
+    });
 	res.status(200).json({
 		"status":true,
-		"message":"App is running"
+		"message":"App is running",
+		"mail": info
 	});
 });
 

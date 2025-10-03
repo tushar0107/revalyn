@@ -5,6 +5,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { apiurl } from "@/components/Utilities";
 import { UserState } from "./types";
 import { pushMessages } from "@/redux/UserSlice";
+import Image from "next/image";
 
 interface PropsTypes{
     product_id: number;
@@ -60,7 +61,7 @@ export const AddToCartBtn:React.FC<PropsTypes> = ({product_id})=>{
     const {user,token,messages} = useSelector((state:UserState)=>state.user);
     const dispatch = useDispatch();
     const [loading, setLoading] = useState(false);
-    let quantity = 1;
+    const quantity = 1;
 
     useEffect(()=>{
         console.log(user,token,messages);

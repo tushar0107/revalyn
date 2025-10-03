@@ -12,10 +12,6 @@ const initialState:UserState = {
     messages: []
 }
 
-function saveData(data:UserState){
-    localStorage.setItem('userData',JSON.stringify(data));
-}
-
 const UserSlice = createSlice({
     name: 'user',
     initialState: initialState,
@@ -24,7 +20,6 @@ const UserSlice = createSlice({
             state.user = action.payload;
             state.token = action.payload.token;
             state.isAuthenticated = true;
-            localStorage.setItem('userData',JSON.stringify(action.payload));
         },
         logout(state){
             state.isAuthenticated = false;
@@ -36,9 +31,9 @@ const UserSlice = createSlice({
             if(arr.length==0){
                 state.cart.push(action.payload);
             }
-            saveData({...state});
         },
         updateCart(state:UserState,action:PayloadAction<any>){
+            console.log('cart action',action.payload)
             state.cart = action.payload;
         },
         setloading(state:UserState,action:PayloadAction<{loading:boolean}>){

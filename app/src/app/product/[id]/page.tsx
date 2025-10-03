@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { AddToCartBtn, LikeBtn, ShareBtn } from "@/components/Buttons";
 import Link from "next/link";
-import { apiurl } from "@/components/Utilities";
+import Image from "next/image";
 
 const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
@@ -25,7 +25,7 @@ export default async function ProductPage(props:{params: Promise<{ id: string }>
     try{
         
     const { id } = await props.params;
-    const res = await fetch(`https://tutorial-1234.netlify.app/.netlify/functions/api/products/get/${id}`,{cache:'no-store'});
+    const res = await fetch(`${apiurl}/products/get/${id}`,{cache:'no-store'});
     if(!res.ok) return null;
 
     const data = await res.json();

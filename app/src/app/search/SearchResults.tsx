@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { apiurl } from '@/components/Utilities';
+import Image from 'next/image';
 
 const SearchResults = () => {
   const searchParams = useSearchParams();

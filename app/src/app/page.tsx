@@ -1,29 +1,47 @@
 'use client';
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState } from "react";
-import { addToCart, login, pushMessages } from "@/redux/UserSlice";
-import { Footer } from "@/components/Footer";
+import { FormEventHandler, useEffect, useState } from "react";
+import { addToCart, pushMessages } from "@/redux/UserSlice";
 import "./home.css";
 import axios from "axios";
-import { apiurl } from "@/components/Utilities";
+// import { apiurl } from "@/components/Utilities";
+
+const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api'
 
 export default function Home() {
     
     const dispatch = useDispatch();
     const {cart,messages} = useSelector((state:any)=>state.user);
     const [latest,setLatest] = useState([]);
+    const [categories,setCategories] = useState([]);
+    const [email,setEmail] = useState('');
     
     useEffect(()=>{
         axios.get(apiurl+'/storefront-content').then((res)=>{
-            setLatest(res.data.result || []);
+            setLatest(res.data.result.products || []);
+            setCategories(res.data.result.categories || []);
         }).catch((err)=>{
             console.log(err);
         });
     },[]);
 
-    function insertToCart(productName:string, price:number) {
-        dispatch(addToCart({cart_id:price}));
+    function insertToCart(id:number) {
+        dispatch(addToCart({cart_id:id}));
         dispatch(pushMessages({id:messages.length,type:'success',msg:'Product has been added to your cart.'}));
+    }
+
+    const handleSubscription = (e:any)=>{
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        axios.post(apiurl+'/subscribe',{email:formData.get('email')}).then((res)=>{
+            if(res.data.status==true){
+                dispatch(pushMessages({id:messages.length,type:'success',msg:res.data.message}));
+            }else{
+                dispatch(pushMessages({id:messages.length,type:'error',msg:res.data.message}));
+            }
+        }).catch((err)=>{
+            console.log(err);
+        });
     }
 
     return (
@@ -47,23 +65,38 @@ export default function Home() {
                         <p className="section-subtitle">Carefully selected pieces for the modern wardrobe</p>
                     </div>
                     <div className="products-grid">
-                        
-                        <div className="product-card" onClick={()=>insertToCart('Cashmere Sweater', 229)}>
-                            <div className="product-image">
-                                <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=300&h=400&fit=crop" alt="Cashmere Sweater"></img>
-                                <div className="product-badge">New</div>
-                                <button className="wishlist-btn">♡</button>
-                            </div>
-                            <div className="product-info">
-                                <div className="product-brand">Luxe</div>
-                                <h3 className="product-title">Pure Cashmere Sweater</h3>
-                                <div className="product-price">
-                                    <span className="current-price">$229</span>
+                        {latest.length ? latest.map((product:any,ind:number)=>{
+                            return(
+                                <div className="product-card" key={ind}>
+                                    <div className="product-image">
+                                        <img src={product.image} alt={product.name}></img>
+                                        <div className="product-badge">New</div>
+                                        <button className="wishlist-btn">♡</button>
+                                    </div>
+                                    <div className="product-info">
+                                        <h3 className="product-title">{product.name}</h3>
+                                        <div className="product-price">
+                                            <span className="current-price">₹ {product.price}</span>
+                                        </div>
+                                        <button className="add-to-cart" onClick={()=>insertToCart(product.id)} >Add to Cart</button>
+                                    </div>
                                 </div>
-                                <button className="add-to-cart">Add to Cart</button>
-                            </div>
-                        </div>
+                            )
+                        }):null}
 
+                    </div>
+                </div>
+            </section>
+
+            <section className="new-arrivals" id="collections">
+                <div className="container">
+                    <div className="section-header">
+                        <h2 className="section-title">Categories</h2>
+                        <p className="section-subtitle">Some of those Filtered for You</p>
+                    </div>
+                    <div className="categories">
+                        {categories.map((cat:any,ind)=>{
+                            return(<a href={`/search?category=${cat.id}`} className="item" key={ind}>{cat.name}</a>)})}
                     </div>
                 </div>
             </section>
@@ -83,47 +116,13 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* <section className="sale-section" id="sale">
-                <div className="container">
-                    <div className="sale-content">
-                        <h2>Limited Time Sale</h2>
-                        <p className="sale-subtitle">Selected pieces up to 40% off</p>
-                        <div className="sale-timer">
-                            <div className="timer-unit">
-                                <div className="timer-value" id="hours">23</div>
-                                <div className="timer-label">Hours</div>
-                            </div>
-                            <div className="timer-unit">
-                                <div className="timer-value" id="minutes">45</div>
-                                <div className="timer-label">Minutes</div>
-                            </div>
-                            <div className="timer-unit">
-                                <div className="timer-value" id="seconds">30</div>
-                                <div className="timer-label">Seconds</div>
-                            </div>
-                        </div>
-                        <div className="sale-products">
-                            <div className="sale-product" onClick={()=>insertToCart('Designer Dress', 159)}>
-                                <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=250&h=200&fit=crop" alt="Designer Dress"></img>
-                                <h4>Designer Midi Dress</h4>
-                                <div className="sale-price">$159 <span style={{textDecoration: 'lineThrough', opacity: 0.6}}>$265</span></div>
-                            </div>
-                            <div className="sale-product" onClick={()=>insertToCart('Silk Scarf', 49)}>
-                                <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=250&h=200&fit=crop" alt="Silk Scarf"></img>
-                                <h4>Pure Silk Scarf</h4>
-                                <div className="sale-price">$49 <span style={{textDecoration: 'lineThrough', opacity: 0.6}}>$79</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
 
             <section className="newsletter">
                 <div className="container">
                     <h2>Stay Connected</h2>
                     <p>Be the first to know about new collections and exclusive offers</p>
-                    <form className="newsletter-form">
-                        <input type="email" placeholder="Enter your email"></input>
+                    <form onSubmit={(e:any)=>handleSubscription(e)} className="newsletter-form">
+                        <input type="email" name="email" value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="Enter your email" required></input>
                         <button type="submit">Subscribe</button>
                     </form>
                 </div>
