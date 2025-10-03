@@ -12,7 +12,7 @@ const adminRoutes = require('../routes/admin');
 const authRoutes = require('../routes/auth');
 
 var corsOptions = {
-    origin: ["http://localhost:3000", "https://tutorial-1234.netlify.app"],
+    origin: ["http://localhost:3000", "https://revalyn.vercel.app"],
     credentials: true,
     methods : ['GET','POST'],
     allowedHeaders: ['Content-Type', 'Authorization'],
