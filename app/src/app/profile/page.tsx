@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import './profile.css';
 import { UserState } from "@/components/types";
+import { OrderDetails } from "./OrderDetails";
 
 
 export default function Profile(){
@@ -14,6 +15,9 @@ export default function Profile(){
     const [page,setPage] = useState('login');
     const [loading,setLoading] = useState(false);
     const [passShow,setPassShow] = useState(false);
+    const [otpReady,setOtpReady] = useState({'mobile':false,'email':false});
+    const [otp,setOtp] = useState<any>();
+    const [verified,setVerified] = useState({'mobile':false,'email':false});
     
     const [formdata,setFormdata] = useState({
         first_name: '',
@@ -23,8 +27,10 @@ export default function Profile(){
         password: '',
         conf_password: ''
     });
+    const [addresses,setAddresses] = useState([{'type':'Profile address','address':user?.address}]);
     const [section,showSection] = useState('login');
     const [orders,setOrders] = useState([]);
+    const [summaryOrder,setSummaryOrder] = useState<any>(null);
 
 
     useEffect(()=>{
@@ -61,6 +67,11 @@ export default function Profile(){
             setFormdata({...formdata,[e.target.name]:e.target.value});
         }
     }
+
+    const handleAddress = (e:InputEvent)=>{
+
+    }
+    const editAddress = (address:any,ind:number)=>{}
 
     const handleLogin = async()=>{
         try{
@@ -103,6 +114,18 @@ export default function Profile(){
     const togglePreference = (ele:any)=>{}
 
     const changePassword = ()=>{}
+
+    const verifyOtp = (action:string)=>{
+        if(action=='request'){
+            axios.post(apiurl+'/send-email-request-otp',{email:formdata.email}).then((res)=>{
+                setOtpReady({...otpReady,email:true});
+            });
+        }else if(action=='verify'){
+            axios.post(apiurl+'/send-email-verify-otp',{email:formdata.email,otp:otp}).then((res)=>{
+                setVerified({...verified,email:true});
+            });
+        }
+    }
 
         return (
             <>
@@ -187,17 +210,23 @@ export default function Profile(){
                                         </div>
                                         <div className="form-group">
                                             <label>Email Address</label>
-                                            <input type="email" value={formdata.email} id="email" name="email" onChange={(e)=>handleChange(e)}></input>
+                                            <div className="verify-group">
+                                                <input type="email" value={formdata.email} id="email" name="email" onChange={(e)=>handleChange(e)} disabled={verified.email}></input>
+                                                {otpReady.email?<input type="number" value={otp} onChange={(e)=>setOtp(e.target.value)}></input>:<button className="btn" onClick={()=>verifyOtp('request')}>Verify</button>}
+                                            </div>
                                         </div>
                                         <div className="form-group">
                                             <label>Phone Number</label>
-                                            <input type="tel" value={formdata.phone} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
+                                            <div className="verify-group">
+                                                <input type="tel" value={formdata.phone} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
+                                                {/* {otpReady.mobile?<input type="number" value={otp} onChange={(e)=>setOtp(e.target.value)}></input>:<button className="btn">Verify</button>} */}
+                                            </div>
                                         </div>
                                         <div className="form-group">
                                             <label>Password</label>
                                             <input type="password" value={formdata.password} id="password" name="password" onChange={(e)=>handleChange(e)}></input>
                                         </div>
-                                        <button className="btn" onClick={()=>handleSubmit()}>Submit</button>
+                                        <button className="btn" onClick={()=>handleSubmit()} disabled={!verified.email}>Submit</button>
                                     </div>
                                 </div>:null}
 
@@ -230,7 +259,7 @@ export default function Profile(){
                                         <h2>Recent Orders</h2>
                                         {orders.map((order:any,ind:number)=>{
                                             return(
-                                                <div className="order-item" key={ind}>
+                                                <a href="#" className="order-item" key={ind} onClick={()=>setSummaryOrder(order)}>
                                                     <div className="order-details">
                                                         <h3>Order {order.order_id} • ₹{order.total_amount}</h3>
                                                         {order.items.map((item:any,inda:number)=>{
@@ -241,45 +270,26 @@ export default function Profile(){
                                                         <p>Ordered on {new Date(order.order_date).toDateString()}</p>
                                                     </div>
                                                     <div className={"order-status status-"+order.status}>{order.status}</div>
-                                                </div>
+                                                </a>
                                             )
                                         })}
-                                        
-                                        <div className="order-item">
-                                            <div className="order-details">
-                                                <h3>Order #LX-2024-002</h3>
-                                                <p>Wool Coat, Leather Boots • $680.00</p>
-                                                <p>Ordered on August 15, 2025</p>
-                                            </div>
-                                            <div className="order-status status-shipped">Shipped</div>
-                                        </div>
                                     </div>
                                 </div>:null}
 
                                 {/* // <!-- Addresses Section --> */}
                                 {section=="addresses"?<div id="addresses-section" className="content-section">
                                     <div className="card">
-                                        <h2>Shipping Addresses</h2>
-                                        <div className="order-item">
-                                            <div className="order-details">
-                                                <h3>Home Address</h3>
-                                                <p>123 Fashion Street, Style District</p>
-                                                <p>New York, NY 10001, United States</p>
-                                            </div>
-                                            <div>
-                                                <button className="btn-secondary">Edit</button>
-                                            </div>
-                                        </div>
-                                        <div className="order-item">
-                                            <div className="order-details">
-                                                <h3>Work Address</h3>
-                                                <p>456 Business Ave, Corporate Plaza</p>
-                                                <p>New York, NY 10020, United States</p>
-                                            </div>
-                                            <div>
-                                                <button className="btn-secondary">Edit</button>
-                                            </div>
-                                        </div>
+                                        {addresses? addresses.map((add:any,ind:number)=>{
+                                            return(
+                                                <div className="order-item" key={ind}>
+                                                    <div className="order-details">
+                                                        <h3>{add.type}</h3>
+                                                        <p>{add.address}</p>
+                                                    </div>
+                                                        <button className="btn-secondary" onClick={()=>editAddress(add,ind)}>Edit</button>
+                                                </div>
+                                            )
+                                        }) : null}
                                         <button className="btn" style={{marginTop: "1rem"}}>Add New Address</button>
                                     </div>
                                 </div>:null}
@@ -359,6 +369,7 @@ export default function Profile(){
                             </section>
                         </div>
                     </div>
+                    {summaryOrder?<OrderDetails order={summaryOrder} setOrder={setSummaryOrder} />:null}
                 </main>
             </>
         );

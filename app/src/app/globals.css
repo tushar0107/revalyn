@@ -70,6 +70,11 @@ body {
 	box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
 }
 
+        .close-btn{
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+        }
 .nav-container {
     width: 100%;
 	max-width: 1100px;
@@ -204,6 +209,9 @@ body {
   margin: 0;
   color: var(--text-primary);
   font-family: var(--font);
+}
+button.btn:disabled {
+    background-color: #777777;
 }
 button.btn {
   background-color: var(--primary);
@@ -932,6 +940,7 @@ img.tiny-img{
 	font-weight: 400;
 	margin-bottom: 15px;
 	color: #1a1a1a;
+  height: 3ch;
 }
 
 .product-price {

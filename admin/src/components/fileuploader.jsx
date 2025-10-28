@@ -1,13 +1,13 @@
 import { supabase } from "../App";
 
 
-export const fileUpload = async(files)=>{
+export const fileUpload = async(files, product_name)=>{
     // const file = image;
     let allFiles = [];
 
     for(let i=0;i<files.length;i++){
         const fileExt = files[i].name.split(".").pop();
-        const slug = files[i].name.toLowerCase().replaceAll(" ","-");
+        const slug = product_name.toLowerCase().replaceAll(" ","-");
         const filename = `${slug}.${fileExt}`;
         const filePath = `private/products/${filename}`;
         
@@ -19,7 +19,7 @@ export const fileUpload = async(files)=>{
         
         const {data: publicUrlData} = supabase.storage.from("revalyn").getPublicUrl(filePath);
         if(data && publicUrlData){
-            allFiles.push(data);
+            allFiles.push(publicUrlData);
         }else{
         }
     }

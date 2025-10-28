@@ -33,7 +33,6 @@ const UserSlice = createSlice({
             }
         },
         updateCart(state:UserState,action:PayloadAction<any>){
-            console.log('cart action',action.payload)
             state.cart = action.payload;
         },
         setloading(state:UserState,action:PayloadAction<{loading:boolean}>){

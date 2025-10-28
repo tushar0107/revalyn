@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Product from './product';
 import Image from 'next/image';
 
-const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
+const apiurl = 'http://localhost:8888/.netlify/functions/api';
 
 export const metadata = {
 	title: 'Search Products | My E-Commerce',
@@ -40,7 +40,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 							</button>
 						</div>
 						<div className="product-info">
-							<h3 className="product-title">{product.name}</h3>
+							<h3 className="product-title">{product.name.slice(0,23)}...</h3>
 							<div className="product-price">
 								<span className="price">{product.price}/-</span>
 							</div>

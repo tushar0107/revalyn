@@ -74,7 +74,7 @@ export default function Home() {
                                         <button className="wishlist-btn">♡</button>
                                     </div>
                                     <div className="product-info">
-                                        <h3 className="product-title">{product.name}</h3>
+                                        <h3 className="product-title">{product.name}...</h3>
                                         <div className="product-price">
                                             <span className="current-price">₹ {product.price}</span>
                                         </div>

@@ -67,7 +67,6 @@ export const AdminCreateProduct = ()=>{
 			const form = new FormData(e.target);
 			let obj = {};
 			form.forEach((v,k)=>{
-				console.log(k,v);
 				if(obj[k]){
 					obj[k] = Array.from(obj[k]);
 					obj[k].push(v);
@@ -77,24 +76,20 @@ export const AdminCreateProduct = ()=>{
 			});
 			setLoading(true);
 
-			const fileurls = await fileUpload(productFiles);
-			console.log(fileurls);
+			const fileurls = await fileUpload(productFiles,product.name);
 			
 			if(fileurls){
 				obj['images'] = fileurls;
-				const response = await axios.post(apiUrl+`/admin/products/add`, obj,{'headers':{"Authorization":token},}).then((res)=>{
-					console.log("response",response.data);
-					if(response.data.status){
+				await axios.post(apiUrl+`/admin/products/add`, obj,{'headers':{"Authorization":token},}).then((res)=>{
+					if(res.data.status==true){
 						alert('Product add successfully!');
 					}
 				}).catch(async(err)=>{
-					console.log(error);
-					await supabase.storage.from("revalyn").remove(`private/products/${filename}`);
+					console.log(err);
 				}).finally(()=>{});
 			}
 			
 		} catch (err) {
-			console.error('Update failed', err);
 			alert('Failed to update product.');
 		}finally{()=>{
 			setLoading(false);

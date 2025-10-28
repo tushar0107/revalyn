@@ -109,6 +109,12 @@ export const Header = ()=>{
                             <path d="M6 12 L22 12 M16 7 L22 12 M16 17 L22 12"/>
                         </svg>
                     </button>
+                    <button type="button" className="arrow-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Close" xmlns="http://www.w3.org/2000/svg" focusable="false">
+							<title>Close</title>
+							<path d="M6 6 L18 18 M6 18 L18 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+						</svg>
+                    </button>
                 </form>
             </div>
             {messages.length ?

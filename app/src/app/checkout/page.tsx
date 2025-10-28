@@ -1,9 +1,9 @@
 'use client';
-import { useState } from "react";
+import './page.css';
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { apiurl } from "@/components/Utilities";
-import Image from "next/image";
 
 
 export default function Checkout (){
@@ -14,6 +14,9 @@ export default function Checkout (){
     const [discount,setDiscount] = useState(0);
     const [loading, setLoading] = useState(false);
     
+    useEffect(()=>{
+        console.log(cart);
+    },[]);
     
     const [orderProducts,setOrderProducts] = useState<any>(cart);
 
@@ -70,28 +73,22 @@ export default function Checkout (){
     return (
         <>
         <div id="cart">
-            <h3 className="heading">Checkout</h3>
+            <h2 className="heading">Checkout</h2>
             <div id="order-form">
+                
                 {
                     orderProducts.length && orderProducts.map((product:any,ind:any)=>{
                         return(
-                        <div className="cart-product" key={ind}>
-                            <img src={product?.image} alt="" className="product-img"></img>
-                            <div className="cart-details">
-                                <p className="product-name">{product?.name?.slice(0,70)}</p>
-                                <div className="modify-action-btns">
-                                    <p className="product-price">{product?.price}/-</p>
-                                    <div className="modify-quantity"> 
-                                        <button type="button" id={`sub-${product?.id}`} className="primary-btn btn" onClick={(e)=>updateQuantity(e,ind,'sub')}>-</button>
-                                        <p className="quantity">{product?.quantity}</p>
-                                        <button type="button" id="add-{{product.id}}" className="primary-btn btn" onClick={(e)=>updateQuantity(e,ind,'add')}>+</button>
-                                        <button className="delete-btn" onClick={(e)=>delectProduct(e,ind)}><img src="/images/trash.png" alt="" className="icon-img delete"></img></button>
-                                    </div>
-                                </div>
+                        <div className="product" key={ind}>
+                            <p className="product-name">{product?.name?.slice(0,70)}</p>
+                            <div className="product-details">
+                                <p>{product?.quantity}N * <strong>{product?.price}/-</strong></p>
                             </div>
                         </div>);
                     })
                 }
+                <h3 className='subheading'>Total Amount</h3>
+
                 <label htmlFor="setaddress" className="use-margin">
                     <input type="checkbox" name="setaddress" id="setaddress" checked={addressSelected} onChange={(e)=>{updateAddress(e)}}></input>
                     <span>Use default address</span>

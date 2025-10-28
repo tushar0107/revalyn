@@ -151,6 +151,52 @@ router.post('/admin/products',async(req,res)=>{
 });
 
 
+router.post('/admin/products/add', async (req, res) => {
+	const {name,description,price,images,stock,category} = req.body;
+	let imgArr = [];
+	for(let i=0;i<5;i++){
+		if(i < images.length){
+			imgArr.push(images[i].publicUrl);
+		}else{
+			imgArr.push(null);
+		}
+	}
+	let categories = Array.from(category);
+	try{
+		await pool.query('BEGIN');
+		const slug = name.toLowerCase().replaceAll(' ', '-');
+		const productInsertQuery = `
+			INSERT INTO products(name, description, price, stock, image, image2, image3, image4, image5, slug)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id;`;
+		const productValues = [name, description, price, stock ?? 0, ...imgArr, slug];
+		const productResult = await pool.query(productInsertQuery, productValues);
+
+		if (categories && productResult.rows.length > 0) {
+			const prod_id = productResult.rows[0].id;
+
+			const catValues = categories.map((_, i) => `($1, $${i + 2})`).join(", ");
+			const catQuery = `INSERT INTO product_categories(product_id, category_id) VALUES ${catValues}`;
+			await pool.query(catQuery, [prod_id, ...categories]);
+		}
+
+		await pool.query('COMMIT');
+		res.status(200).json({
+			status: true,
+			result: "Product added successfully",
+		});
+	}catch(error){
+  		await pool.query('ROLLBACK');
+		imgArr.forEach(async(path) => {
+			await supabase.storage.from("revalyn").remove(`private/products/${path.split('/').splice(-1)}`);
+		});
+		res.status(500).json({
+			status:false,
+			message:'Unexpected server error',
+			servermessage: error.message
+		});
+	}
+});
+
 router.post('/admin/products/update', async (req, res) => {
 	try{
 		if(req.body.image){

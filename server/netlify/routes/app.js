@@ -3,6 +3,8 @@ const router = express.Router();
 const {Pool} = require('pg');
 const dotenv = require('dotenv');
 const nodemailer = require('nodemailer');
+const Razorpay = require('razorpay');
+const crypto = require("crypto");
 
 dotenv.config();
 
@@ -23,6 +25,11 @@ const pool = new Pool({
 	}
 });
 
+const razorpay = new Razorpay({
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET,
+});
+
 const transport = nodemailer.createTransport({
 	host: "smtp.zoho.in",
 	port: 465,
@@ -32,6 +39,8 @@ const transport = nodemailer.createTransport({
 		pass: zoho_pass
 	}
 });
+
+const emailOtps = {};
 
 function orderMailText(customer_name,order_id,order_date,order_amount,){
 	return `Hi ${customer_name},
@@ -68,6 +77,82 @@ function subscriptionText(){
 		<p>If you didn’t subscribe or think this was a mistake, please ignore this email.</p>
 		<p style="color: #999; font-size: 12px;">You can unsubscribe anytime by clicking the link at the bottom of our emails.</p>`;
 }
+
+function otpText(otp, email){
+	return `Hey!!\n\nTo proceed with this email id (${email}), you need to enter this OTP.\nOTP: ${otp}`
+}
+
+router.post('/user/update',async(req,res)=>{
+	try{
+		const userData = req.body;
+		const query = `UPDATE users SET ${userData.first_name ? `first_name=${userData.first_name},` :''}
+										${userData.last_name ? `last_name=${userData.last_name},` :''}
+										${userData.email ? `email=${userData.email},` :''}
+										${userData.address ? `address=${userData.address},` :''}
+										${userData.phone ? `phone=${userData.phone},` :''}
+						1=1 WHERE id=${userData.id};`;
+		await pool.query(query);
+		res.status(200).json({
+			'status': true,
+			'message': 'Profile Details updates successfully'
+		});
+
+	}catch(err){
+		res.status(500).json({
+			'status': false,
+			'message': err.message,
+		});
+	}
+});
+
+router.post('/send-email-request-otp', async(req,res)=>{
+	try{
+		const {email} = req.body;
+		let otp = Math.floor(Math.random()*1000000);
+		let info = await transport.sendMail({
+			from: `${zoho_mail}`,
+			to: email,
+			subject: 'Revalyn - OTP for email verification.',
+			text: otpText(otp,email),
+		});
+		
+		emailOtps[email] = otp;
+
+		if(info.response == '250 Message received'){
+			res.status(200).json({
+				'status':true,
+				'message': "OTP has been sent to your email id"
+			});
+		}
+	}catch(err){
+		res.status(200).json({
+			'status':false,
+			'message':err.message
+		});
+	}
+});
+
+router.post('/send-email-verify-otp', async(req,res)=>{
+	try{
+		const {email,otp} = req.body;
+		if(emailOtps[email] == otp){
+			res.status(200).json({
+				'status':true,
+				'message': "OTP has been verified"
+			});
+		}else{
+			res.status(200).json({
+				'status':false,
+				'message':'You have entered incorrect OTP.'
+			});
+		}
+	}catch(err){
+		res.status(200).json({
+			'status':false,
+			'message':err.message
+		});
+	}
+});
 
 // /storefront-content
 router.get('/storefront-content',async (req,res)=>{
@@ -106,7 +191,6 @@ router.post('/products/search', async (req, res) => {
 				1=1 GROUP BY p.id 
 				${filter.sort_by_price ? `ORDER BY p.price ASC `: 'ORDER BY p.price DESC '} 
 				LIMIT ${filter.limit} OFFSET ${filter.offset};`;
-				console.log(query);
 		
 		const result = await pool.query(query);
 		res.status(200).json({
@@ -123,7 +207,6 @@ router.post('/products/search', async (req, res) => {
 		});
 	}
 });
-
 
 router.get('/cart/get/:user',async (req,res)=>{
 	try{
@@ -197,41 +280,6 @@ router.post('/cart/delete/:id',async (req,res)=>{
 		res.status(500).json({
 			status:false,
 			message: 'Unexpected server error',
-			servermessage: error.message
-		});
-	}
-});
-
-
-router.post('/admin/products/add', async (req, res) => {
-	const {name,description,price,images,stock,category} = req.body;
-	try{
-		await pool.query('BEGIN');
-		const slug = name.toLowerCase().replaceAll(' ', '-');
-		const productInsertQuery = `
-			INSERT INTO products(name, description, price, stock, image, image2, image3, image4, image5, slug)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id;`;
-		const productValues = [name, description, price, stock ?? 0, ...images, slug];
-		const productResult = await pool.query(productInsertQuery, productValues);
-
-		if (category && productResult.rows.length > 0) {
-			const prod_id = productResult.rows[0].id;
-
-			const catValues = category.map((_, i) => `($1, $${i + 2})`).join(", ");
-			const catQuery = `INSERT INTO product_categories(product_id, category_id) VALUES ${catValues}`;
-			await pool.query(catQuery, [prod_id, ...category]);
-		}
-
-		await pool.query('COMMIT');
-		res.status(200).json({
-			status: true,
-			result: "Product added successfully",
-		});
-	}catch(error){
-  		await pool.query('ROLLBACK');
-		res.status(500).json({
-			status:false,
-			message:'Unexpected server error',
 			servermessage: error.message
 		});
 	}
@@ -350,37 +398,21 @@ router.post('/admin/categories/add',async(req,res)=>{
 	}
 });
 
-router.post('/orders/get',async (req,res)=>{
-	try{
-		const result = await pool.query(`SELECT o.order_date, o.actual_amount, o.total_amount, o.voucher_code, o.status, o.shipping_address, COUNT(oi) as no_of_items FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.user_id=${req.body.user_id} GROUP BY o.status, o.id, o.order_date, o.actual_amount, o.total_amount, o.voucher_code, o.status, o.shipping_address ORDER BY o.order_date;`);
-		res.status(200).json({
-			status: true,
-			result: result.rows
-		});
-	}catch(error){
-		res.status(500).json({
-			status:false,
-			message: 'Unexpected server error',
-			servermessage: error.message
-		});
-	}
-});
-
 router.post('/orders/create',async(req,res)=>{
 	const client = await pool.connect();
 	try{
-		const {user_id,products,voucher_code,shipping_address,disount_percent} = req.body;
+		const {user_id,products,voucher_code,shipping_address,discount_percent,payment_method,payment_id} = req.body;
 		let actual_amount = 0;
 		for(let i=0;i<products.length;i++){
-			actual_amount = actual_amount + products[i].price;
+			actual_amount = actual_amount + products[i].price * products[i].quantity;
 		}
-		let discounted_amount = actual_amount-(actual_amount*(disount_percent/100));
-		let query = `BEGIN; INSERT INTO orders(user_id, actual_amount, total_amount, voucher_code, shipping_address) VALUES(
-									${user_id},
-									${actual_amount},
-									${discounted_amount},
-									'${voucher_code}',
-									'${shipping_address}') RETURNING *;`;
+		let discounted_amount = actual_amount - (actual_amount * discount_percent / 100);
+		let final_amount = discounted_amount + Math.trunc(discounted_amount * 18) / 100;
+		
+		let query = `BEGIN; INSERT INTO orders(user_id, actual_amount, total_amount, voucher_code, shipping_address, payment_method, payment_status, order_id) VALUES(
+						${user_id}, ${actual_amount}, ${final_amount}, '${voucher_code}', '${shipping_address}', '${payment_method}',
+						'${payment_method=='online' ? 'completed' : 'pending'}',
+						${payment_method=='online' ? `'${payment_id}'` : null}) RETURNING *;`;
 		const order = await client.query(query);
 		
 		if(order[1].rowCount){
@@ -391,9 +423,13 @@ router.post('/orders/create',async(req,res)=>{
 			}
 			let query2 = `INSERT INTO order_items(order_id, quantity, amount, product_id) VALUES ${query.join(', ')};`;
 			
-			const user = await client.query(`SELECT name FROM users WHERE id=${user_id};`);
+			const user = await client.query(`SELECT first_name, email FROM users WHERE id=${user_id};`);
 			
 			const result = await client.query(query2);
+
+			// delete the products from cart after order has been placed
+			let product_ids = products?.map((ele)=>{return ele.id});
+			await client.query(`DELETE FROM cart WHERE user_id IN (${product_ids.join(',')})`);
 			
 			await client.query('COMMIT;');
 
@@ -402,7 +438,7 @@ router.post('/orders/create',async(req,res)=>{
 				from: `${zoho_mail}`,
 				to: user.rows[0].email,
 				subject: 'Your order has been confirmed',
-				text: orderMailText(user.rows[0].name,order_id,new Date().toString(),discounted_amount),
+				text: orderMailText(user.rows[0].first_name, order_id, new Date().toString(), final_amount),
 			});
 			res.status(200).json({
 				status: true,
@@ -429,6 +465,54 @@ router.post('/orders/create',async(req,res)=>{
 	}
 });
 
+router.post('/orders/razorpay-order',async(req,res)=>{
+	try{
+		const {amount,currency,receipt} = req.body;
+		const options = {
+			amount: 100,
+			currency: currency,
+			receipt: receipt,
+			payment_capture: 1
+		}
+		const order = await razorpay.orders.create(options);
+		res.status(200).json(order);
+	}catch(error){
+		console.log('razorpay api',error);
+		res.status(500).json({
+			'status': false,
+			'error': error
+		})
+	}
+});
+
+router.post('/orders/verify-payment', async(req,res)=>{
+	try{
+		const {razorpayPaymentId, razorpayOrderId, razorpaySignature} = req.body;
+		
+		const shasum = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET);
+		shasum.update(`${razorpayOrderId}|${razorpayPaymentId}`);
+		const digest = shasum.digest('hex');
+
+		if (digest === razorpaySignature) {
+			// Payment is successful and verified
+			return res.status(200).json({
+				'status': true,
+				'message': 'Payment successful and verified'
+			});
+		} else {
+			return res.status(400).json({
+				'status': false,
+				'error': 'Payment verification failed'
+			});
+		}
+
+	}catch(error){
+		res.status(500).json({
+			'status': false,
+			'error': error.message
+		});
+	}
+});
 
 router.post('/order-details/get',async (req,res)=>{
 	try{
