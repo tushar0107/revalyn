@@ -79,7 +79,7 @@ function subscriptionText(){
 }
 
 function otpText(otp, email){
-	return `Hey!!\n\nTo proceed with this email id (${email}), you need to enter this OTP.\nOTP: ${otp}`
+	return `Hey!!\n\nTo proceed with your email id (${email}), you need to enter this OTP.\nOTP: ${otp}`
 }
 
 router.post('/user/update',async(req,res)=>{
@@ -136,6 +136,7 @@ router.post('/send-email-verify-otp', async(req,res)=>{
 	try{
 		const {email,otp} = req.body;
 		if(emailOtps[email] == otp){
+			delete emailOtps[email];
 			res.status(200).json({
 				'status':true,
 				'message': "OTP has been verified"

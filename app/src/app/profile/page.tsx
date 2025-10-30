@@ -28,6 +28,7 @@ export default function Profile(){
         conf_password: ''
     });
     const [addresses,setAddresses] = useState([{'type':'Profile address','address':user?.address}]);
+    const [newAddress,setNewAdderss] = useState({'type':'','address':''});
     const [section,showSection] = useState('login');
     const [orders,setOrders] = useState([]);
     const [summaryOrder,setSummaryOrder] = useState<any>(null);
@@ -68,9 +69,10 @@ export default function Profile(){
         }
     }
 
-    const handleAddress = (e:InputEvent)=>{
-
+    const handleNewAddress = (e:any)=>{
+        console.log(e);
     }
+    
     const editAddress = (address:any,ind:number)=>{}
 
     const handleLogin = async()=>{
@@ -127,250 +129,250 @@ export default function Profile(){
         }
     }
 
-        return (
-            <>
-                <main className="profile-section">
-                    <div className="container">
-                        <div className="profile-header">
-                            <div className="profile-avatar" onClick={()=>{}}>
+    return (
+        <>
+        <main className="profile-section">
+            <div className="container">
+                <div className="profile-header">
+                    <div className="profile-avatar" onClick={()=>{}}>
+                    </div>
+                    <div className="profile-info">
+                        <h1>{(user?.first_name || "") +" "+(user?.last_name || "")}</h1>
+                    </div>
+                </div>
+
+                <div className="dashboard-grid">
+                    <aside className="sidebar">
+                        {isAuthenticated?<div className="card">
+                            <h2 className="profile-menu-heading">Account Menu</h2>
+                            <div className={`menu-item ${section=="profile"?'active':''}`} onClick={()=>showSection('profile')}>
+                                <span className="menu-icon">👤</span>
+                                <span className="menu-text">Profile Information</span>
                             </div>
-                            <div className="profile-info">
-                                <h1>{(user?.first_name || "") +" "+(user?.last_name || "")}</h1>
+                            <div className={`menu-item ${section=="orders"?'active':''}`} onClick={()=>showSection('orders')}>
+                                <span className="menu-icon">📦</span>
+                                <span className="menu-text">Order History</span>
+                            </div>
+                            <div className={`menu-item ${section=="addresses"?'active':''}`} onClick={()=>showSection('addresses')}>
+                                <span className="menu-icon">📍</span>
+                                <span className="menu-text">Addresses</span>
+                            </div>
+                            <div className={`menu-item ${section=="preferences"?'active':''}`} onClick={()=>showSection('preferences')}>
+                                <span className="menu-icon">⚙️</span>
+                                <span className="menu-text">Preferences</span>
+                            </div>
+                            <div className={`menu-item ${section=="security"?'active':''}`} onClick={()=>showSection('security')}>
+                                <span className="menu-icon">🔒</span>
+                                <span className="menu-text">Security</span>
+                            </div>
+                        </div>:
+                        <div className="card">
+                            <div className={`menu-item ${section=="login"?"active":''}`} onClick={()=>showSection('login')}>
+                                <span className="menu-icon">🔑</span>
+                                <span>Sign in</span>
+                            </div>
+                            <div className={`menu-item ${section=="register"?"active":''}`} onClick={()=>showSection('register')}>
+                                <span className="menu-icon">🔐</span>
+                                <span>Sign Up</span>
                             </div>
                         </div>
+                        }
+                    </aside>
 
-                        <div className="dashboard-grid">
-                            <aside className="sidebar">
-                                {isAuthenticated?<div className="card">
-                                    <h2 className="profile-menu-heading">Account Menu</h2>
-                                    <div className={`menu-item ${section=="profile"?'active':''}`} onClick={()=>showSection('profile')}>
-                                        <span className="menu-icon">👤</span>
-                                        <span className="menu-text">Profile Information</span>
+                    <section className="main-content">
+                        {/* Login form */}
+                        {section=="login"?<div id="login-section" className="content-section">
+                            <div className="card">
+                                <h2>Sign In</h2>
+                                <div className="form-group">
+                                    <label>Mobile Number</label>
+                                    <input type="tel" value={formdata.phone} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
+                                </div>
+                                <div className="form-group">
+                                    <label>Password</label>
+                                    <input type="password" value={formdata.password} id="password" name="password" onChange={(e)=>handleChange(e)}></input>
+                                </div>
+                                <button className="btn" onClick={()=>handleLogin()}>Submit</button>
+                            </div>
+                        </div>:null}
+
+                        {/* Login form */}
+                        {section=="register"?<div id="register-section" className="content-section">
+                            <div className="card">
+                                <h2>Sign Up</h2>
+                                <div className="row">
+                                    <div className="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" value={formdata.first_name} id="first_name" name="first_name" onChange={(e)=>handleChange(e)}></input>
                                     </div>
-                                    <div className={`menu-item ${section=="orders"?'active':''}`} onClick={()=>showSection('orders')}>
-                                        <span className="menu-icon">📦</span>
-                                        <span className="menu-text">Order History</span>
-                                    </div>
-                                    <div className={`menu-item ${section=="addresses"?'active':''}`} onClick={()=>showSection('addresses')}>
-                                        <span className="menu-icon">📍</span>
-                                        <span className="menu-text">Addresses</span>
-                                    </div>
-                                    <div className={`menu-item ${section=="preferences"?'active':''}`} onClick={()=>showSection('preferences')}>
-                                        <span className="menu-icon">⚙️</span>
-                                        <span className="menu-text">Preferences</span>
-                                    </div>
-                                    <div className={`menu-item ${section=="security"?'active':''}`} onClick={()=>showSection('security')}>
-                                        <span className="menu-icon">🔒</span>
-                                        <span className="menu-text">Security</span>
-                                    </div>
-                                </div>:
-                                <div className="card">
-                                    <div className={`menu-item ${section=="login"?"active":''}`} onClick={()=>showSection('login')}>
-                                        <span className="menu-icon">🔑</span>
-                                        <span>Sign in</span>
-                                    </div>
-                                    <div className={`menu-item ${section=="register"?"active":''}`} onClick={()=>showSection('register')}>
-                                        <span className="menu-icon">🔐</span>
-                                        <span>Sign Up</span>
+                                    <div className="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" value={formdata.last_name} id="last_name" name="last_name" onChange={(e)=>handleChange(e)}></input>
                                     </div>
                                 </div>
-                                }
-                            </aside>
-
-                            <section className="main-content">
-                                {/* Login form */}
-                                {section=="login"?<div id="login-section" className="content-section">
-                                    <div className="card">
-                                        <h2>Sign In</h2>
-                                        <div className="form-group">
-                                            <label>Mobile Number</label>
-                                            <input type="tel" value={formdata.phone} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
-                                        </div>
-                                        <div className="form-group">
-                                            <label>Password</label>
-                                            <input type="password" value={formdata.password} id="password" name="password" onChange={(e)=>handleChange(e)}></input>
-                                        </div>
-                                        <button className="btn" onClick={()=>handleLogin()}>Submit</button>
+                                <div className="form-group">
+                                    <label>Email Address</label>
+                                    <div className="verify-group">
+                                        <input type="email" value={formdata.email} id="email" name="email" onChange={(e)=>handleChange(e)} disabled={verified.email}></input>
+                                        {otpReady.email?<input type="number" value={otp} onChange={(e)=>setOtp(e.target.value)}></input>:<button className="btn" onClick={()=>verifyOtp('request')}>Verify</button>}
                                     </div>
-                                </div>:null}
-
-                                {/* Login form */}
-                                {section=="register"?<div id="register-section" className="content-section">
-                                    <div className="card">
-                                        <h2>Sign Up</h2>
-                                        <div className="row">
-                                            <div className="form-group">
-                                                <label>First Name</label>
-                                                <input type="text" value={formdata.first_name} id="first_name" name="first_name" onChange={(e)=>handleChange(e)}></input>
-                                            </div>
-                                            <div className="form-group">
-                                                <label>Last Name</label>
-                                                <input type="text" value={formdata.last_name} id="last_name" name="last_name" onChange={(e)=>handleChange(e)}></input>
-                                            </div>
-                                        </div>
-                                        <div className="form-group">
-                                            <label>Email Address</label>
-                                            <div className="verify-group">
-                                                <input type="email" value={formdata.email} id="email" name="email" onChange={(e)=>handleChange(e)} disabled={verified.email}></input>
-                                                {otpReady.email?<input type="number" value={otp} onChange={(e)=>setOtp(e.target.value)}></input>:<button className="btn" onClick={()=>verifyOtp('request')}>Verify</button>}
-                                            </div>
-                                        </div>
-                                        <div className="form-group">
-                                            <label>Phone Number</label>
-                                            <div className="verify-group">
-                                                <input type="tel" value={formdata.phone} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
-                                                {/* {otpReady.mobile?<input type="number" value={otp} onChange={(e)=>setOtp(e.target.value)}></input>:<button className="btn">Verify</button>} */}
-                                            </div>
-                                        </div>
-                                        <div className="form-group">
-                                            <label>Password</label>
-                                            <input type="password" value={formdata.password} id="password" name="password" onChange={(e)=>handleChange(e)}></input>
-                                        </div>
-                                        <button className="btn" onClick={()=>handleSubmit()} disabled={!verified.email}>Submit</button>
+                                </div>
+                                <div className="form-group">
+                                    <label>Phone Number</label>
+                                    <div className="verify-group">
+                                        <input type="tel" value={formdata.phone} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
+                                        {/* {otpReady.mobile?<input type="number" value={otp} onChange={(e)=>setOtp(e.target.value)}></input>:<button className="btn">Verify</button>} */}
                                     </div>
-                                </div>:null}
+                                </div>
+                                <div className="form-group">
+                                    <label>Password</label>
+                                    <input type="password" value={formdata.password} id="password" name="password" onChange={(e)=>handleChange(e)}></input>
+                                </div>
+                                <button className="btn" onClick={()=>handleSubmit()} disabled={!verified.email}>Submit</button>
+                            </div>
+                        </div>:null}
 
-                                {/* Profile Information Section */}
-                                {section=="profile"?<div id="profile-section" className="content-section">
-                                    <div className="card">
-                                        <h2>Personal Information</h2>
-                                        <div className="form-group">
-                                            <label>Full Name</label>
-                                            <input type="text" value={(user?.first_name || '') +" "+(user?.last_name || '')} id="fullName" name="fullName" onChange={(e)=>handleChange(e)}></input>
-                                        </div>
-                                        <div className="form-group">
-                                            <label>Email Address</label>
-                                            <input type="email" value={user?.email || ''} id="email" name="email" onChange={(e)=>handleChange(e)}></input>
-                                        </div>
-                                        <div className="form-group">
-                                            <label>Phone Number</label>
-                                            <input type="tel" value={user?.phone || ''} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
-                                        </div>
-                                        <div className="profile-actions">
-                                            <button className="btn" onClick={()=>saveProfile()}>Save Changes</button>
-                                            <button className="btn secondary-btn" onClick={()=>dispatch(logout())}>Logout</button>
-                                        </div>
-                                    </div>
-                                </div>:null}
+                        {/* Profile Information Section */}
+                        {section=="profile"?<div id="profile-section" className="content-section">
+                            <div className="card">
+                                <h2>Personal Information</h2>
+                                <div className="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" value={(user?.first_name || '') +" "+(user?.last_name || '')} id="fullName" name="fullName" onChange={(e)=>handleChange(e)}></input>
+                                </div>
+                                <div className="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" value={user?.email || ''} id="email" name="email" onChange={(e)=>handleChange(e)}></input>
+                                </div>
+                                <div className="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" value={user?.phone || ''} id="phone" maxLength={10} name="phone" onChange={(e)=>handleChange(e)}></input>
+                                </div>
+                                <div className="profile-actions">
+                                    <button className="btn" onClick={()=>saveProfile()}>Save Changes</button>
+                                    <button className="btn secondary-btn" onClick={()=>dispatch(logout())}>Logout</button>
+                                </div>
+                            </div>
+                        </div>:null}
 
-                                {/* // Order History Section  */}
-                                {section=="orders"?<div id="orders-section" className="content-section">
-                                    <div className="card">
-                                        <h2>Recent Orders</h2>
-                                        {orders.map((order:any,ind:number)=>{
-                                            return(
-                                                <a href="#" className="order-item" key={ind} onClick={()=>setSummaryOrder(order)}>
-                                                    <div className="order-details">
-                                                        <h3>Order {order.order_id} • ₹{order.total_amount}</h3>
-                                                        {order.items.map((item:any,inda:number)=>{
-                                                            return(
-                                                                <p key={inda}>{item.name} • ₹{item.price}</p>
-                                                            )
-                                                        })}
-                                                        <p>Ordered on {new Date(order.order_date).toDateString()}</p>
-                                                    </div>
-                                                    <div className={"order-status status-"+order.status}>{order.status}</div>
-                                                </a>
-                                            )
-                                        })}
-                                    </div>
-                                </div>:null}
-
-                                {/* // <!-- Addresses Section --> */}
-                                {section=="addresses"?<div id="addresses-section" className="content-section">
-                                    <div className="card">
-                                        {addresses? addresses.map((add:any,ind:number)=>{
-                                            return(
-                                                <div className="order-item" key={ind}>
-                                                    <div className="order-details">
-                                                        <h3>{add.type}</h3>
-                                                        <p>{add.address}</p>
-                                                    </div>
-                                                        <button className="btn-secondary" onClick={()=>editAddress(add,ind)}>Edit</button>
-                                                </div>
-                                            )
-                                        }) : null}
-                                        <button className="btn" style={{marginTop: "1rem"}}>Add New Address</button>
-                                    </div>
-                                </div>:null}
-
-                                {/* // <!-- Preferences Section --> */}
-                                {section=="preferences"?<div id="preferences-section" className="content-section">
-                                    <div className="card">
-                                        <h2>Communication Preferences</h2>
-                                        <div className="preference-item">
-                                            <div>
-                                                <h3>Email Notifications</h3>
-                                                <p>Receive updates about orders and promotions</p>
+                        {/* // Order History Section  */}
+                        {section=="orders"?<div id="orders-section" className="content-section">
+                            <div className="card">
+                                <h2>Recent Orders</h2>
+                                {orders.map((order:any,ind:number)=>{
+                                    return(
+                                        <a href="#" className="order-item" key={ind} onClick={()=>setSummaryOrder(order)}>
+                                            <div className="order-details">
+                                                <h3>Order {order.order_id} • ₹{order.total_amount}</h3>
+                                                {order.items.map((item:any,inda:number)=>{
+                                                    return(
+                                                        <p key={inda}>{item.name} • ₹{item.price}</p>
+                                                    )
+                                                })}
+                                                <p>Ordered on {new Date(order.order_date).toDateString()}</p>
                                             </div>
-                                            <label htmlFor="email-notifications" className="toggle-label">
-                                                <input type="checkbox" name="email-notifications" id="email-notifications" className="toggle" onChange={(e)=>togglePreference(e)}></input>
-                                                <span className="handle"></span>
-                                            </label>
-                                        </div>
-                                        <div className="preference-item">
-                                            <div>
-                                                <h3>SMS Updates</h3>
-                                                <p>Get shipping notifications via text</p>
-                                            </div>
-                                            <label htmlFor="sms-updates" className="toggle-label">
-                                                <input type="checkbox" name="sms-updates" id="sms-updates" className="toggle" onChange={(e)=>togglePreference(e)}></input>
-                                                <span className="handle"></span>
-                                            </label>
-                                        </div>
-                                        <div className="preference-item">
-                                            <div>
-                                                <h3>Style Recommendations</h3>
-                                                <p>Personalized product suggestions</p>
-                                            </div>
-                                            <label htmlFor="style-recommendations" className="toggle-label">
-                                                <input type="checkbox" name="style-recommendations" id="style-recommendations" className="toggle" onChange={(e)=>togglePreference(e)}></input>
-                                                <span className="handle"></span>
-                                            </label>
-                                        </div>
-                                        <div className="preference-item">
-                                            <div>
-                                                <h3>Sale Alerts</h3>
-                                                <p>Early access to sales and exclusive offers</p>
-                                            </div>
-                                            <label htmlFor="sale-alerts" className="toggle-label">
-                                                <input type="checkbox" name="sale-alerts" id="sale-alerts" className="toggle" onChange={(e)=>togglePreference(e)}></input>
-                                                <span className="handle"></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>:null}
+                                            <div className={"order-status status-"+order.status}>{order.status}</div>
+                                        </a>
+                                    )
+                                })}
+                            </div>
+                        </div>:null}
 
-                                {/* // <!-- Security Section --> */}
-                                {section=="security"?<div id="security-section" className="content-section">
-                                    <div className="card">
-                                        <h2>Security Settings</h2>
-                                        <div className="form-group">
-                                            <label>Current Password</label>
-                                            <input type="password" placeholder="Enter current password"></input>
+                        {/* // <!-- Addresses Section --> */}
+                        {section=="addresses"?<div id="addresses-section" className="content-section">
+                            <div className="card">
+                                {addresses? addresses.map((add:any,ind:number)=>{
+                                    return(
+                                        <div className="order-item" key={ind}>
+                                            <div className="order-details">
+                                                <h3>{add.type}</h3>
+                                                <p>{add.address}</p>
+                                            </div>
+                                                <button className="btn-secondary" onClick={()=>editAddress(add,ind)}>Edit</button>
                                         </div>
-                                        <div className="form-group">
-                                            <label>New Password</label>
-                                            <input type="password" placeholder="Enter new password"></input>
-                                        </div>
-                                        <div className="form-group">
-                                            <label>Confirm New Password</label>
-                                            <input type="password" placeholder="Confirm new password"></input>
-                                        </div>
-                                        <button className="btn" onClick={()=>changePassword()}>Change Password</button>
-                                        
-                                        <div style={{marginTop: "2rem", paddingTop: "2rem", borderTop: "1px solid #f5f5f5"}}>
-                                            <h3 style={{marginBottom: "1rem"}}>Two-Factor Authentication</h3>
-                                            <p style={{color: "#666", marginBottom: "1rem"}}>Add an extra layer of security to your account</p>
-                                            <button className="btn-secondary">Enable 2FA</button>
-                                        </div>
+                                    )
+                                }) : null}
+                                <button className="btn" style={{marginTop: "1rem"}}>Add New Address</button>
+                            </div>
+                        </div>:null}
+
+                        {/* // <!-- Preferences Section --> */}
+                        {section=="preferences"?<div id="preferences-section" className="content-section">
+                            <div className="card">
+                                <h2>Communication Preferences</h2>
+                                <div className="preference-item">
+                                    <div>
+                                        <h3>Email Notifications</h3>
+                                        <p>Receive updates about orders and promotions</p>
                                     </div>
-                                </div>:null}
-                            </section>
-                        </div>
-                    </div>
-                    {summaryOrder?<OrderDetails order={summaryOrder} setOrder={setSummaryOrder} />:null}
-                </main>
-            </>
-        );
+                                    <label htmlFor="email-notifications" className="toggle-label">
+                                        <input type="checkbox" name="email-notifications" id="email-notifications" className="toggle" onChange={(e)=>togglePreference(e)}></input>
+                                        <span className="handle"></span>
+                                    </label>
+                                </div>
+                                <div className="preference-item">
+                                    <div>
+                                        <h3>SMS Updates</h3>
+                                        <p>Get shipping notifications via text</p>
+                                    </div>
+                                    <label htmlFor="sms-updates" className="toggle-label">
+                                        <input type="checkbox" name="sms-updates" id="sms-updates" className="toggle" onChange={(e)=>togglePreference(e)}></input>
+                                        <span className="handle"></span>
+                                    </label>
+                                </div>
+                                <div className="preference-item">
+                                    <div>
+                                        <h3>Style Recommendations</h3>
+                                        <p>Personalized product suggestions</p>
+                                    </div>
+                                    <label htmlFor="style-recommendations" className="toggle-label">
+                                        <input type="checkbox" name="style-recommendations" id="style-recommendations" className="toggle" onChange={(e)=>togglePreference(e)}></input>
+                                        <span className="handle"></span>
+                                    </label>
+                                </div>
+                                <div className="preference-item">
+                                    <div>
+                                        <h3>Sale Alerts</h3>
+                                        <p>Early access to sales and exclusive offers</p>
+                                    </div>
+                                    <label htmlFor="sale-alerts" className="toggle-label">
+                                        <input type="checkbox" name="sale-alerts" id="sale-alerts" className="toggle" onChange={(e)=>togglePreference(e)}></input>
+                                        <span className="handle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>:null}
+
+                        {/* // <!-- Security Section --> */}
+                        {section=="security"?<div id="security-section" className="content-section">
+                            <div className="card">
+                                <h2>Security Settings</h2>
+                                <div className="form-group">
+                                    <label>Current Password</label>
+                                    <input type="password" placeholder="Enter current password"></input>
+                                </div>
+                                <div className="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" placeholder="Enter new password"></input>
+                                </div>
+                                <div className="form-group">
+                                    <label>Confirm New Password</label>
+                                    <input type="password" placeholder="Confirm new password"></input>
+                                </div>
+                                <button className="btn" onClick={()=>changePassword()}>Change Password</button>
+                                
+                                <div style={{marginTop: "2rem", paddingTop: "2rem", borderTop: "1px solid #f5f5f5"}}>
+                                    <h3 style={{marginBottom: "1rem"}}>Two-Factor Authentication</h3>
+                                    <p style={{color: "#666", marginBottom: "1rem"}}>Add an extra layer of security to your account</p>
+                                    <button className="btn-secondary">Enable 2FA</button>
+                                </div>
+                            </div>
+                        </div>:null}
+                    </section>
+                </div>
+            </div>
+            {summaryOrder?<OrderDetails order={summaryOrder} setOrder={setSummaryOrder} />:null}
+        </main>
+        </>
+    );
 }

@@ -736,40 +736,49 @@ h2 {
   border: 2px solid var(--hoverColor);
 }
 
-/* footer signup */
-#footer {
-  width: 100%;
-  background-color: var(--primaryfontcolor);
-  color: var(--primarydarkcolor);
-  padding: 3rem;
-  margin: 4rem auto 0;
+/* Footer */
+.footer {
+	background: #1a1a1a;
+	color: white;
+	padding: 60px 0 20px;
 }
-#signup-form {
-  display: flex;
-  align-items: stretch;
-  width: min(700px, 100%);
-  margin: 3rem auto;
+
+.footer-content {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 40px;
+	margin-bottom: 40px;
 }
-#signup-form input {
-  display: block;
-  width: 100%;
-  padding: 1.2rem;
-  border: none;
-  outline: none;
-  font-size: 1rem;
-  background-color: var(--primarybgcolor);
+
+.footer-section h3 {
+	font-size: 16px;
+	font-weight: 400;
+	letter-spacing: 1px;
+	margin-bottom: 20px;
+	text-transform: uppercase;
 }
-#signup-form button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30%;
-  padding: 0 1rem;
-  border: none;
-  border-radius: 0;
-  outline: none;
-  background-color: var(--primarybgcolor);
+
+.footer-section a {
+	color: rgba(255, 255, 255, 0.7);
+	text-decoration: none;
+	font-size: 14px;
+	line-height: 2;
+	transition: all 0.3s ease;
 }
+
+.footer-section a:hover {
+	color: white;
+}
+
+.footer-bottom {
+	text-align: center;
+	padding-top: 40px;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	color: rgba(255, 255, 255, 0.5);
+	font-size: 12px;
+}
+
+
 footer{
   background-color: var(--primaryfontcolor);
 }
@@ -787,7 +796,7 @@ footer{
 .content ul {
   display: flex;
   flex-direction: column;
-  align-items: start;
+  align-items: flex-start;
   width: 100%;
 }
 .content ul li a {

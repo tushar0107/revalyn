@@ -2,11 +2,9 @@
 import { UserState } from "@/components/types";
 import { apiurl } from "@/components/Utilities";
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import axios from "axios";
-import Loading from "@/components/loading";
-import { setloading } from "@/redux/UserSlice";
 
 
 interface PaymentButtonProps {
@@ -106,7 +104,7 @@ export const Checkout: React.FC<PaymentButtonProps> = ({ amount, currency, order
 	
     const checkout = ()=>{
         setLoading(true);
-		let receipt ='RVLX_'+Date.now().toString();
+		const receipt ='RVLX_'+Date.now().toString();
 		if(paymentMode=='online'){
 			handlePayment(receipt);
 		}else{

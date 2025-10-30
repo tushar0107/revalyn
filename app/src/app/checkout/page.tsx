@@ -1,24 +1,21 @@
 'use client';
 import './page.css';
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { apiurl } from "@/components/Utilities";
 
 
 export default function Checkout (){
-    const {user,token,cart} = useSelector((state:any)=>state.user);
+    const {user,token} = useSelector((state:any)=>state.user);
     const [voucher,setVoucher] = useState('');
     const [address,setAddress] = useState(user?.address);
     const [addressSelected,setAddressSelected] = useState(true);
     const [discount,setDiscount] = useState(0);
     const [loading, setLoading] = useState(false);
     
-    useEffect(()=>{
-        console.log(cart);
-    },[]);
     
-    const [orderProducts,setOrderProducts] = useState<any>(cart);
+    const [orderProducts,setOrderProducts] = useState<any>(null);
 
 
     const updateQuantity = (e:any,ind:any,action:any)=>{
@@ -47,7 +44,7 @@ export default function Checkout (){
 
     const delectProduct = async(e:any,id:any)=>{
         e.preventDefault();
-        setOrderProducts(cart.filter((ele:any,ind:any)=>ind!=id));
+        setOrderProducts(orderProducts.filter((ele:any,ind:any)=>ind!=id));
     }
 
     const updateAddress = (e:any)=>{

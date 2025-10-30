@@ -1,0 +1,38 @@
+body{
+    line-height: 1.6;
+    background: #f9f9fb;
+}
+
+main {
+    max-width: 900px;
+    margin: 24px auto;
+    background: #fff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(20,20,50,0.06);
+}
+h1 {
+    text-align: left;
+    margin-top: 0;
+    font-size: 28px;
+}
+h2 {
+    text-align: left;
+    font-size: 18px;
+    margin-top: 20px;
+}
+p, li {
+    font-size: 15px;
+}
+ul {
+    padding-left: 20px;
+}
+footer {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--foreground);
+	padding: 60px 0 20px;
+}
+.muted {
+    color: #666;
+}

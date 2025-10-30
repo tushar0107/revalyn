@@ -1,10 +1,10 @@
 'use client';
 import { useDispatch, useSelector } from "react-redux";
-import { FormEventHandler, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { addToCart, pushMessages } from "@/redux/UserSlice";
 import "./home.css";
 import axios from "axios";
-// import { apiurl } from "@/components/Utilities";
+import { Footer } from "@/components/Footer";
 
 const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api'
 
@@ -128,45 +128,7 @@ export default function Home() {
                 </div>
             </section>
 
-            <footer className="footer">
-                <div className="container">
-                    <div className="footer-content">
-                        <div className="footer-section">
-                            <h3>Customer Care</h3>
-                            <a href="#">Contact Us</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Size Guide</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Shipping & Returns</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Care Instructions</a>
-                        </div>
-                        <div className="footer-section">
-                            <h3>Company</h3>
-                            <a href="#">About Us</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Careers</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Sustainability</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Press</a>
-                        </div>
-                        <div className="footer-section">
-                            <h3>Connect</h3>
-                            <a href="#">Instagram</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Pinterest</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Newsletter</a>
-                            <span className="mx-1">|</span>
-                            <a href="#">Blog</a>
-                        </div>
-                    </div>
-                    <div className="footer-bottom">
-                        <p>&copy; 2024 REVALYN Fashion. All rights reserved.</p>
-                    </div>
-                </div>
-            </footer>
+            <Footer/>
       </>
     );
 }
