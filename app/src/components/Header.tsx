@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useRouter } from "next/navigation";
-import axios from "axios";
 import { Message, UserState } from "./types";
-import { login, popMessages, pushMessages, updateCart } from "@/redux/UserSlice";
+import { popMessages } from "@/redux/UserSlice";
 import Link from "next/link";
-
-const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
 
 export const Header = ()=>{
     const [searchText,setSearchText] = useState('');

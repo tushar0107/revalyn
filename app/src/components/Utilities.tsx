@@ -1,7 +1,5 @@
 
 export const apiurl = process.env.NEXT_PUBLIC_APIURL;
-// export const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
-// export const apiurl = 'http://localhost:8888/.netlify/functions/api';
 
 interface Message{
   type:string;

@@ -26,13 +26,11 @@ export const Footer = ()=>{
                     </div>
                     <div className="footer-section">
                         <h3>Connect</h3>
-                        <a href="#">Instagram</a>
+                        <a href="https://www.instagram.com/revalyn.fashion" target="_blank">Instagram</a>
                         <span className="mx-1">|</span>
                         <a href="#">Pinterest</a>
                         <span className="mx-1">|</span>
-                        <a href="#">Newsletter</a>
-                        <span className="mx-1">|</span>
-                        <a href="#">Blog</a>
+                        <a href="#">Facebook</a>
                     </div>
                 </div>
                 <div className="footer-bottom">

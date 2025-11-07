@@ -1,9 +1,7 @@
-import { notFound } from "next/navigation";
 import { AddToCartBtn, LikeBtn, ShareBtn } from "@/components/Buttons";
 import Link from "next/link";
-import Image from "next/image";
 
-const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api';
+const apiurl = 'https://revalyn.netlify.app/.netlify/functions/api';
 
 export async function generateMetadata(props:{params: Promise<{ id: string }>}){
     const { id } = await props.params;

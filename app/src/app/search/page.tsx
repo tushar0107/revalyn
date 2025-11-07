@@ -1,7 +1,5 @@
 // app/search/page.tsx (SEO-friendly)
 import Link from 'next/link';
-import Product from './product';
-import Image from 'next/image';
 
 const apiurl = 'http://localhost:8888/.netlify/functions/api';
 

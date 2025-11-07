@@ -6,7 +6,7 @@ import "./home.css";
 import axios from "axios";
 import { Footer } from "@/components/Footer";
 
-const apiurl = 'https://tutorial-1234.netlify.app/.netlify/functions/api'
+const apiurl = 'https://revalyn.netlify.app/.netlify/functions/api'
 
 export default function Home() {
     

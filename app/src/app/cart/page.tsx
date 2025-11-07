@@ -7,7 +7,6 @@ import './page.css';
 import { pushMessages, updateCart } from "@/redux/UserSlice";
 import { apiurl } from "@/components/Utilities";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Checkout } from "./Checkout";
 
 
