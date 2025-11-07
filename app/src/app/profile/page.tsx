@@ -34,6 +34,9 @@ export default function Profile(){
     const [section,showSection] = useState('login');
     const [orders,setOrders] = useState([]);
     const [summaryOrder,setSummaryOrder] = useState<any>(null);
+    const [newPass,setNewPass] = useState('');
+    const [currPass,setCurrPass] = useState('');
+    const [newPassAgain,setNewPassAgain] = useState('');
 
 
     useEffect(()=>{
@@ -113,13 +116,29 @@ export default function Profile(){
         });
     }
 
-    const saveProfile = ()=>{
+    const saveProfile = async()=>{
         console.log(formdata);
+        const res = await axios.post(apiurl + '/user/update',formdata);
+        console.log(res.data);
+        dispatch(login(res.data.result));
     }
 
     const togglePreference = (ele:any)=>{}
 
-    const changePassword = ()=>{}
+    const changePassword = async()=>{
+        if(newPass == newPassAgain){
+            const res = await axios.post(apiurl + '/user/change-password',{id:user.id,newPass,currPass,newPassAgain});
+            console.log(res.data);
+            alert(res.data.message);
+            if(res.data.status==true){
+                setNewPass('');
+                setCurrPass('');
+                setNewPassAgain('');
+            }
+        }else{
+            alert('New password and confirm password does not match')
+        }
+    }
 
     const verifyOtp = (action:string)=>{
         if(action=='request'){
@@ -263,7 +282,7 @@ export default function Profile(){
                         {section=="orders"?<div id="orders-section" className="content-section">
                             <div className="card">
                                 <h2>Recent Orders</h2>
-                                {orders.map((order:any,ind:number)=>{
+                                {orders?.length && orders.map((order:any,ind:number)=>{
                                     return(
                                         <a href="#" className="order-item" key={ind} onClick={()=>setSummaryOrder(order)}>
                                             <div className="order-details">
@@ -278,7 +297,7 @@ export default function Profile(){
                                             <div className={"order-status status-"+order.status}>{order.status}</div>
                                         </a>
                                     )
-                                })}
+                                }) || <p className="text-center">No orders</p>}
                             </div>
                         </div>:null}
 
@@ -360,15 +379,15 @@ export default function Profile(){
                                 <h2>Security Settings</h2>
                                 <div className="form-group">
                                     <label>Current Password</label>
-                                    <input type="password" placeholder="Enter current password"></input>
+                                    <input type="password" value={currPass} onChange={(e)=>setCurrPass(e.target.value)} placeholder="Enter current password"></input>
                                 </div>
                                 <div className="form-group">
                                     <label>New Password</label>
-                                    <input type="password" placeholder="Enter new password"></input>
+                                    <input type="password" value={newPass} onChange={(e)=>setNewPass(e.target.value)} placeholder="Enter new password"></input>
                                 </div>
                                 <div className="form-group">
                                     <label>Confirm New Password</label>
-                                    <input type="password" placeholder="Confirm new password"></input>
+                                    <input type="password" value={newPassAgain} onChange={(e)=>setNewPassAgain(e.target.value)} placeholder="Confirm new password"></input>
                                 </div>
                                 <button className="btn" onClick={()=>changePassword()}>Change Password</button>
                                 

@@ -94,7 +94,8 @@ router.post('/user/update',async(req,res)=>{
 		await pool.query(query);
 		res.status(200).json({
 			'status': true,
-			'message': 'Profile Details updates successfully'
+			'message': 'Profile Details updated successfully',
+			'result': userData
 		});
 
 	}catch(err){
@@ -204,6 +205,28 @@ router.post('/products/search', async (req, res) => {
 		res.status(500).json({
 			status:false,
 			message:'Unexpected server error',
+			servermessage: error.message
+		});
+	}
+});
+
+router.get('/products/get/:id',async (req,res)=>{
+	try{
+		const result = await pool.query(`SELECT p.*,
+			 COALESCE( json_agg(json_build_object('category_id',c.id,'category_name',c.name))
+			 FILTER (WHERE c.id IS NOT NULL), '[]') AS categories 
+			 FROM products p
+			 LEFT JOIN product_categories pc ON p.id=pc.product_id
+			 LEFT JOIN categories c ON c.id=pc.category_id
+			 WHERE p.id=${req.params.id} GROUP BY p.id;`);
+		res.status(200).json({
+			status: true,
+			result: result.rows[0]
+		});
+	}catch(error){
+		res.status(500).json({
+			status:false,
+			message: 'Unexpected server error',
 			servermessage: error.message
 		});
 	}

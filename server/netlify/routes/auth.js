@@ -59,20 +59,6 @@ Warm regards,
 Team REVALYN  `
 }
 
-router.get('/app',async(req,res)=>{
-	let info = await transport.sendMail({
-      from: `${zoho_mail}`,
-      to: 'tushardasare1701@gmail.com',
-      subject: 'This is a Test Subject',
-      text: orderMailText('Tushar Dasare','ZX-57657',new Date().toString(),4567),
-    });
-	res.status(200).json({
-		"status":true,
-		"message":"App is running",
-		"mail": info
-	});
-});
-
 
 router.post('/admin/login', async(req, res) => {
 	try{
@@ -231,26 +217,37 @@ router.post('/user/register', async(req, res) =>{
 	}
 });
 
-router.get('/products/get/:id',async (req,res)=>{
+router.post('/user/change-password',async(req,res)=>{
 	try{
-		const result = await pool.query(`SELECT p.*,
-			 COALESCE( json_agg(json_build_object('category_id',c.id,'category_name',c.name))
-			 FILTER (WHERE c.id IS NOT NULL), '[]') AS categories 
-			 FROM products p
-			 LEFT JOIN product_categories pc ON p.id=pc.product_id
-			 LEFT JOIN categories c ON c.id=pc.category_id
-			 WHERE p.id=${req.params.id} GROUP BY p.id;`);
-		res.status(200).json({
-			status: true,
-			result: result.rows[0]
-		});
-	}catch(error){
+		const userData = await pool.query(`SELECT id,password FROM users WHERE id=${req.body.id};`);
+		if(userData.rowCount > 0){
+			if(bcrypt.compareSync(req.body.currPass,userData.rows[0].password)){
+				let newPassHash = bcrypt.hashSync(req.body.newPass,salt);
+				const query = `UPDATE users SET password='${newPassHash}' WHERE id=${userData.rows[0].id};`
+				await pool.query(query);
+				res.status(200).json({
+					'status': true,
+					'message': 'Password updated successfully'
+				});
+			}else{
+				res.status(200).json({
+					'status': false,
+					'message': 'Incorrect current password'
+				});
+			}
+		}else{
+			res.status(200).json({
+				'status': false,
+				'message': 'User not found'
+			});
+		}
+	}catch(err){
 		res.status(500).json({
-			status:false,
-			message: 'Unexpected server error',
-			servermessage: error.message
+			'status': false,
+			'message': err.message,
 		});
 	}
 });
+
 
 module.exports = router;

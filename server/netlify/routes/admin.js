@@ -43,7 +43,7 @@ const pool = new Pool({
 
 
 
-router.post('/check',async(req,res)=>{
+router.get('/check',async(req,res)=>{
 	res.status(200).json({
 		"status":true,
 		"message": "All Good"
