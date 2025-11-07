@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import './profile.css';
 import { UserState } from "@/components/types";
 import { OrderDetails } from "./OrderDetails";
+import { NewAddress } from "./NewAddress";
 
 
 export default function Profile(){
@@ -28,7 +29,8 @@ export default function Profile(){
         conf_password: ''
     });
     const [addresses,setAddresses] = useState([{'type':'Profile address','address':user?.address}]);
-    const [newAddress,setNewAdderss] = useState({'type':'','address':''});
+    const [newAddress,setNewAddress] = useState<any>(null);
+    const [addressPop,setAddressPop] = useState(false);
     const [section,showSection] = useState('login');
     const [orders,setOrders] = useState([]);
     const [summaryOrder,setSummaryOrder] = useState<any>(null);
@@ -69,11 +71,13 @@ export default function Profile(){
         }
     }
 
-    const handleNewAddress = (e:any)=>{
-        console.log(e);
-    }
+    useEffect(()=>{
+        if(addressPop == false && newAddress){
+            setAddresses([...addresses,newAddress]);
+        }
+    },[addressPop]);
     
-    const editAddress = (address:any,ind:number)=>{}
+    const deleteAddress = (ind:number)=>{}
 
     const handleLogin = async()=>{
         try{
@@ -281,18 +285,25 @@ export default function Profile(){
                         {/* // <!-- Addresses Section --> */}
                         {section=="addresses"?<div id="addresses-section" className="content-section">
                             <div className="card">
-                                {addresses? addresses.map((add:any,ind:number)=>{
+                                {addresses.length? addresses.map((add:any,ind:number)=>{
                                     return(
-                                        <div className="order-item" key={ind}>
-                                            <div className="order-details">
+                                        <div className="address-item" key={ind}>
+                                            <div className="address-details">
                                                 <h3>{add.type}</h3>
                                                 <p>{add.address}</p>
                                             </div>
-                                                <button className="btn-secondary" onClick={()=>editAddress(add,ind)}>Edit</button>
+                                            <button className="close-btn" onClick={()=>deleteAddress(ind)}>
+                                                <svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Close" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                                    <title>Delete</title>
+                                                    <path d="M4 6 L20 6 M6 6 L7 20 M7 20 L17 20 M17 20 L18 6 M10 5 L14 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                                                    <path d="M10 5 L14 5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                                                    <path d="M10 10 L10 16 M14 10 L14 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                                                </svg>
+                                            </button>
                                         </div>
                                     )
                                 }) : null}
-                                <button className="btn" style={{marginTop: "1rem"}}>Add New Address</button>
+                                <button className="btn" onClick={()=>setAddressPop(true)} style={{marginTop: "1rem"}}>Add New Address</button>
                             </div>
                         </div>:null}
 
@@ -372,6 +383,7 @@ export default function Profile(){
                 </div>
             </div>
             {summaryOrder?<OrderDetails order={summaryOrder} setOrder={setSummaryOrder} />:null}
+            {addressPop?<NewAddress onAddress={[newAddress,setNewAddress,setAddressPop]}/>:null}
         </main>
         </>
     );

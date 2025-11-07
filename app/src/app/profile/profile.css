@@ -124,6 +124,8 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	padding-bottom: .5rem;
+	border-bottom: 1px solid #eee;
 }
 
 /* Menu Items */
@@ -162,7 +164,7 @@
 }
 
 /* Order History */
-.order-item {
+.order-item,.address-item {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -171,7 +173,7 @@
 	transition: all 0.3s ease;
 }
 
-.order-item:hover {
+.order-item:hover,.address-item:hover {
 	background: rgba(248, 248, 248, 0.5);
 	transform: translateX(10px);
 }
@@ -264,7 +266,7 @@
 	background: #1a1a1a;
 	color: white;
 	border: none;
-	padding: 0.8rem 0;
+	padding: 0.8rem;
 	min-width: 80px;
 	border-radius: 8px;
 	cursor: pointer;
@@ -315,26 +317,33 @@
 .popup-container{
     position: fixed;
     inset: 0;
-    z-index: 10000;
+    z-index: 9999;
 	padding: 1rem;
     display: flex;
+	background-color: #00000020;
     justify-content: center;
     align-items: center;
 }
-.backdrop{
-	position: fixed;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	background-color: #1a1a1a3d;
+
+.new-address.popup-card {
+    width: min(400px, 90%);
 }
-.popup-container .popup{
+.popup-card{
 	background-color: #fff;
-    width: min(767px, 100%);
+    border-radius: 0.7rem;
+    width: min(767px, 90%);
+    padding: 1rem;
     max-height: 80vh;
-    margin-bottom: 0;
-    margin-top: 64px;
     overflow-y: auto;
+	position: absolute;
+	z-index: 10000;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+	animation: popupFadeIn .4s ease;
+}
+.card-body {
+    margin-top: 1rem;
 }
 
 .cart-item {
@@ -385,6 +394,16 @@
 	}
 }
 
+@keyframes popupFadeIn {
+	from {
+		opacity: 0;
+		transform: translate(-50%,-30%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(-50%,-50%);
+	}
+}
 @keyframes shine {
 	0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
 	100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
@@ -395,6 +414,7 @@
 		padding: 1rem 1rem;
 	}
 }
+
 /* Responsive */
 @media (max-width: 768px) {
 	.dashboard-grid {
