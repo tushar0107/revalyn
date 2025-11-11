@@ -1,7 +1,7 @@
 // app/search/page.tsx (SEO-friendly)
 import Link from 'next/link';
 
-const apiurl = 'http://localhost:8888/.netlify/functions/api';
+const apiurl = 'https://revalyn.netlify.app/.netlify/functions/api';
 
 export const metadata = {
 	title: 'Search Products | My E-Commerce',
