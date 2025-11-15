@@ -45,13 +45,13 @@ export default async function ProductPage(props:{params: Promise<{ id: string }>
                 </div>
                 <div id="detail">
                     <div className="detail-head">
-                        <h2>{product.name}</h2>
+                        <h1 className="product-title">{product.name}</h1>
                         <div className="imgs">
                             <LikeBtn product_id={product.id}/>
                             <ShareBtn/>
                         </div>
                     </div>
-                    <h3 className="price"> ₹ {product.price} /-</h3>
+                    <p className="price"> ₹ {product.price} /-</p>
                     {/* <div className="rating">
                         <img src="/images/star-pink.png" alt=""/>
                         <img src="/images/star-pink.png" alt=""/>
@@ -70,11 +70,11 @@ export default async function ProductPage(props:{params: Promise<{ id: string }>
                     <div className="action-btns">
                         <Link href={{pathname: '/checkout',
                                     query: {
-                                    id: product.id,
-                                    name: product.name,
-                                    price: product.price,
-                                    image: product.image,
-                                    quantity: 1
+                                        id: product.id,
+                                        name: product.name,
+                                        price: product.price,
+                                        image: product.image,
+                                        quantity: 1
                                     },}} className="primary-btn order-btn">Buy Now</Link>
                         <AddToCartBtn product_id={product.id}/>
                     </div>

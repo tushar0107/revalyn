@@ -5,8 +5,8 @@ import { addToCart, pushMessages } from "@/redux/UserSlice";
 import "./home.css";
 import axios from "axios";
 import { Footer } from "@/components/Footer";
+import { apiurl } from "@/components/Utilities";
 
-const apiurl = 'https://revalyn.netlify.app/.netlify/functions/api'
 
 export default function Home() {
     

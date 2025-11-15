@@ -4,7 +4,7 @@ import Link from 'next/link';
 const apiurl = 'https://revalyn.netlify.app/.netlify/functions/api';
 
 export const metadata = {
-	title: 'Search Products | My E-Commerce',
+	title: 'Revalyn | Search Products',
 	description: 'Find the best products matching your search.',
 };
 
@@ -38,7 +38,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 							</button>
 						</div>
 						<div className="product-info">
-							<h3 className="product-title">{product.name.slice(0,23)}...</h3>
+							<h2 className="product-title">{product.name.slice(0,23)}...</h2>
 							<div className="product-price">
 								<span className="price">{product.price}/-</span>
 							</div>

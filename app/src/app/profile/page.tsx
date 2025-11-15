@@ -8,9 +8,12 @@ import './profile.css';
 import { UserState } from "@/components/types";
 import { OrderDetails } from "./OrderDetails";
 import { NewAddress } from "./NewAddress";
+import { useSearchParams } from "next/navigation";
 
 
 export default function Profile(){
+    const searchParams = useSearchParams();
+    const openSection = searchParams.get('section');
     const {user,isAuthenticated} = useSelector((state:UserState)=>state.user);
     const dispatch = useDispatch();
     const [page,setPage] = useState('login');
@@ -40,17 +43,17 @@ export default function Profile(){
 
 
     useEffect(()=>{
-        console.log('abc',user);
         if(isAuthenticated && user){
             showSection('profile');
+            if(openSection){
+                showSection(openSection);
+            }
             (async()=>{
                 try{
                     setLoading(true);
                     const res = await axios.post(apiurl+'/order-details/get',{user_id:user.id});
                     if(res.data.status===true){
                         setOrders(res.data.result);
-                    }else{
-                        console.log(res.data.message);
                     }
                 }catch(error:any){
                     console.log(error);
@@ -105,7 +108,6 @@ export default function Profile(){
             if(res.data.status===true){
                 dispatch(login(res.data.result));
             }else{
-                console.log(res.data.message);
                 alert(res.data.message);
             }
         }).catch((error)=>{
@@ -117,9 +119,7 @@ export default function Profile(){
     }
 
     const saveProfile = async()=>{
-        console.log(formdata);
         const res = await axios.post(apiurl + '/user/update',formdata);
-        console.log(res.data);
         dispatch(login(res.data.result));
     }
 
@@ -128,7 +128,6 @@ export default function Profile(){
     const changePassword = async()=>{
         if(newPass == newPassAgain){
             const res = await axios.post(apiurl + '/user/change-password',{id:user.id,newPass,currPass,newPassAgain});
-            console.log(res.data);
             alert(res.data.message);
             if(res.data.status==true){
                 setNewPass('');

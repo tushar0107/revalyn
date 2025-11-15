@@ -5,25 +5,24 @@ import Script from "next/script";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import axios from "axios";
+import { useRouter } from "next/navigation";
 
 
 interface PaymentButtonProps {
     amount: number;
-    currency: string;
     orderData: object | any;
-    onPaymentSuccess: (response: any) => void;
-    onPaymentFailure: (error: any) => void;
     closeCheckout: (value:boolean)=>void;
 }
 
 const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
 
-export const Checkout: React.FC<PaymentButtonProps> = ({ amount, currency, orderData, onPaymentSuccess, onPaymentFailure, closeCheckout })=>{
+export const Checkout: React.FC<PaymentButtonProps> = ({ amount, orderData, closeCheckout })=>{
     
     const {user,token,messages} = useSelector((state:UserState)=>state.user);
     const [address,setAddress] = useState(user?.address);
     const [paymentMode,setPaymentMode] = useState('');
     const [loading,setLoading] = useState(false);
+	const router = useRouter();
     
     const handlePayment = async (receipt:string) => {
         try {
@@ -33,20 +32,18 @@ export const Checkout: React.FC<PaymentButtonProps> = ({ amount, currency, order
 				headers: {
 				'Content-Type': 'application/json',
 				},
-				body: JSON.stringify({ amount: amount * 100, currency: currency, receipt: receipt }), // amount in paisa
+				body: JSON.stringify({ amount: amount * 100, currency: "INR", receipt: receipt }), // amount in paisa
 			});
 			const order = await response.json();
-			console.log('razorpay order response',order);
 
 			const options = {
 				key: keyId, // Use public key here
 				amount: amount * 100,
-				currency: currency,
+				currency: "INR",
 				name: 'Revalyn',
 				description: 'Payment for your order',
 				order_id: order.id,
 				handler: async function (response: any) {
-					console.log('handler response',response);
 					const data = {
 						razorpayPaymentId: response.razorpay_payment_id,
 						razorpayOrderId: response.razorpay_order_id,
@@ -66,8 +63,11 @@ export const Checkout: React.FC<PaymentButtonProps> = ({ amount, currency, order
 									payment_id: order.id,
 									receipt: receipt
 								},{'headers':{"Authorization":token}}).then((res)=>{
-									console.log(res.data);
 									closeCheckout(false);
+									//show success popup and the route back to cart page
+									if(res.data.status==true){
+										router.push('/profile?section=orders');
+									}
 								}).catch(error=>{
 									console.log(error);
 								}).finally(()=>{
@@ -95,7 +95,6 @@ export const Checkout: React.FC<PaymentButtonProps> = ({ amount, currency, order
 			payment.open();
         } catch (error) {
           console.error("Payment initiation failed:", error);
-          onPaymentFailure(error);
         }finally{
 			setLoading(false);
 		}
@@ -118,8 +117,11 @@ export const Checkout: React.FC<PaymentButtonProps> = ({ amount, currency, order
 				payment_id: null,
 				receipt: receipt
 			},{'headers':{"Authorization":token}}).then((res)=>{
-				console.log(res.data);
 				closeCheckout(false);
+				//show success popup and the route back to cart page
+				if(res.data.status==true){
+					router.push('/profile?section=orders');
+				}
 			}).catch(error=>{
 				console.log(error);
 			}).finally(()=>{
@@ -164,7 +166,7 @@ export const Checkout: React.FC<PaymentButtonProps> = ({ amount, currency, order
 						</div>
 					</div>
 
-					<button className="btn-primary" onClick={()=>{checkout()}}>{paymentMode=='online'?'Make payment':'Create Order'}</button>
+					<button className="btn-primary" onClick={()=>{checkout()}} disabled={loading || paymentMode=='' || address==''}>{paymentMode=='online'?'Make payment':'Create Order'}</button>
 				</div>
 				{loading?<div className="spinner"></div>:null}
 			</div>

@@ -19,3 +19,12 @@ export const Alert:React.FC<MessageProps> = ({message})=>{
         </div>
     )
 }
+
+
+export function Loading() {
+  return (
+        <div id="loading-container">
+            <div className="spinner"></div>
+        </div>
+    );
+}

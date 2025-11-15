@@ -5,7 +5,6 @@ export default function Loading() {
         <div id="loading-container">
             <div className="loader">
                 <div className="spinner"></div>
-                <div>Loading...</div>
             </div>
         </div>
     );

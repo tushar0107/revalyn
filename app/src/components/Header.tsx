@@ -119,7 +119,7 @@ export const Header = ()=>{
                     return (
                         <div className={`message ${msg.type}`} key={ind}>
                             <p>{msg.type}</p>
-                            <span>{msg.msg + " " + msg.id}</span>
+                            <span>{msg.msg}</span>
                         </div>
                     )
                 })}

@@ -15,7 +15,6 @@ export const LikeBtn:React.FC<PropsTypes> = ({product_id})=>{
     const {user,token} = useSelector((state:UserState)=>state.user);
     const [liked,setLiked] = useState(false);
     const [loading, setLoading] = useState(true);
-    console.log('in liked button',product_id);
 
     //Add to cart button
     function likeProduct(e:any){
@@ -63,15 +62,10 @@ export const AddToCartBtn:React.FC<PropsTypes> = ({product_id})=>{
     const [loading, setLoading] = useState(false);
     const quantity = 1;
 
-    useEffect(()=>{
-        console.log(user,token,messages);
-    },[]);
-
     //Add to cart button
     function addToCart(){
         setLoading(true);
         axios.post(apiurl+'/cart/add',{user_id:user.id,product_id:product_id,quantity:quantity},{'headers':{"Authorization":token}}).then((res)=>{
-            console.log(res.data);
             dispatch(pushMessages({id:messages.length,type:'success',msg:res.data.message}));
         }).catch(error=>{
             console.log(error);
