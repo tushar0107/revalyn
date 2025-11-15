@@ -12,7 +12,7 @@ export default function CheckoutOrder (){
 
     // set product values
     useEffect(()=>{
-        let prod:any = {quantity: 1};
+        const prod:any = {quantity: 1};
         searchParams.forEach((val,key)=>{prod[key] = val});
         setOrderProducts(prod);
     },[]);
