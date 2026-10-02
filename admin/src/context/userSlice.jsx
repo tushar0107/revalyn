@@ -6,24 +6,26 @@ const UserSlice = createSlice({
         user: null,
         token: '',
         isAuthenticated: false,
-        admin_token:"",
+        access_token:"",
+        refresh_token:"",
     },
     reducers:{
         login(state,action){
-            state.user = action.payload;
+            state.user = action.payload.user;
             state.token = action.payload.token;
+            state.access_token = action.payload.access_token;
+            state.refresh_token = action.payload.refresh_token;
             state.isAuthenticated = true;
-            localStorage.setItem('userData',JSON.stringify(action.payload));
         },
         logout(state){
-            localStorage.removeItem('userData')
+            localStorage.removeItem('session');
             state.isAuthenticated = false;
             state.user = null;
             state.token = '';
             window.location.href = "/";
         },
         setAdminToken(state,action){
-            state.admin_token = action.payload.access_token;
+            state.access_token = action.payload.access_token;
         }
     }
 });

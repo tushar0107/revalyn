@@ -26,9 +26,10 @@ const SupabaseAuth = ()=>{
             setIsLoading(false);
             return;
         }
-        console.log(data);
+        console.log({data});
         if(data.user.aud=="authenticated"){
             dispatch(setAdminToken({access_token:data.session.access_token}));
+            localStorage.setItem("session",JSON.stringify(data.session));
             setIsLoading(false);
             navigate("/admin/dashboard");
         }

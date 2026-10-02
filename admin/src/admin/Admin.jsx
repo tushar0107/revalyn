@@ -20,19 +20,19 @@ export const Admin = ()=>{
     const navigate = useNavigate();
 
     const checkAuthentication = async()=>{
-        if(user.admin_token){
+        if(user.access_token){
             const res = await supabase.auth.getSession();
             if(res.data.session.user.role!="authenticated"){
-                navigate('/profile');
+                navigate('/');
             }
         }else{
-            navigate('/profile');
+            navigate('/');
         }
     }
     
     useEffect(()=>{
         checkAuthentication();
-    },[]);
+    },[user]);
 
     return(
         

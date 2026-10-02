@@ -32,9 +32,10 @@ function App() {
   const navigate = useNavigate();
   
   useEffect(()=>{
-    const userData = localStorage.getItem("userData");
-    if(userData && userData!="undefined"){
-      dispatch(login(JSON.parse(userData)));
+    const raw_user_data = localStorage.getItem("session");
+    if(raw_user_data){
+      let user_data = JSON.parse(raw_user_data);
+      dispatch(login(user_data));
     }
   },[]);
 
@@ -53,7 +54,10 @@ function App() {
     <AppContext.Provider value={{messages,setMessages,loading,setLoading}}>
       <Header/>
       <Routes>
-        <Route path='/' element={<Profile/>}/>
+        {user && user.role == "authenticated" ?
+          <Route path='/' element={<Admin/>}/>
+        :
+          <Route path='/' element={<Profile/>}/>}
         <Route path='/search' element={<Search/>}/>
         <Route path='/product/:id' element={<Product/>}/>
         <Route path='/cart' element={<Cart/>}/>

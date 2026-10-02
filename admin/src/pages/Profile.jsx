@@ -27,10 +27,6 @@ export const Profile = ()=>{
 
     const [messages,setMessages] = useState('');
 
-    useEffect(()=>{
-        console.log(user);
-    },[]);
-
     const handleChange = (e)=>{
         setFormdata({...formdata,[e.target.name]:e.target.value});
     }
@@ -51,7 +47,7 @@ export const Profile = ()=>{
                 setLoading(false);
                 dispatch(login(res.data.result));
                 if(res.data.user.user_type=='admin'){
-                    navigate('/admin/dashboard',{replace:true});
+                    navigate('/admin/dashboard');
                 }
             }else{
                 console.log(res.data.message);

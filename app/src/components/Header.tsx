@@ -60,7 +60,7 @@ export const Header = ()=>{
         <>
             <header className="header" id="header">
                 <div className="nav-container">
-                    <Link href="/" className="logo">REVALYN</Link>
+                    <Link href="/" className="logo">GYM LOGO</Link>
                     <nav>
                         <ul className="nav-menu">
                             <li><Link href="/">Home</Link></li>

@@ -66,6 +66,22 @@ router.post('/admin/users',async(req,res)=>{
 	}
 });
 
+router.get('/admin/user/:id',async(req,res)=>{
+	try{
+		const result = await pool.query(`SELECT id,first_name,last_name,email,address,phone,last_login,createdAt FROM users where id=${req.params.id};`);
+		res.status(200).json({
+			status: true,
+			result: result.rows ? result.rows[0] : {},
+			count: result.rowCount
+		});
+	}catch(error){
+		res.status(500).json({
+			status: false,
+			message: error.message
+		});
+	}
+});
+
 router.post('/admin/user/create', async(req, res) =>{
 	try{
 		let date = new Date();
